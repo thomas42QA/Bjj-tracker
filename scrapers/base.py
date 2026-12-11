@@ -113,7 +113,8 @@ EMPTY_TOURNAMENT: dict[str, Any] = {
     "source_id": None,
     "organizer": None,          # bv. "IBJJF", "AJP", "Grappling Industries"
     "name": None,
-    "url": None,                # directe link naar het toernooi
+    "url": None,                # directe link naar de toernooipagina
+    "registration_url": None,   # directe inschrijflink (indien bekend)
     "start_date": None,         # "YYYY-MM-DD"
     "end_date": None,           # "YYYY-MM-DD"
     "city": None,
@@ -136,6 +137,7 @@ EMPTY_TOURNAMENT: dict[str, Any] = {
     "first_seen": None,
     "last_seen": None,
     "is_new": False,
+    "seeded": False,            # True = binnengekomen bij de allereerste import (nooit NIEUW)
     "days_until_start": None,
     "days_until_early_bird": None,
     "days_until_final_deadline": None,

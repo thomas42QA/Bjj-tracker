@@ -7,6 +7,7 @@ gratis gehost op GitHub Pages.
 - 🆕 **NIEUW**-label voor toernooien die in de afgelopen 7 dagen voor het eerst zijn gezien
 - ⏰ **Early bird loopt bijna af** en 🚨 **Inschrijving sluit bijna**, met aantal dagen
 - Filters op bron, land, Gi/No-Gi, status (+ alleen Europa)
+- 🔗 Per toernooi knoppen **Bekijk pagina** en **Inschrijven** (IBJJF: directe inschrijflink)
 - ✈️ Gereserveerde plek voor vluchtprijzen (nu: handmatige zoeklinks vanaf AMS/EIN)
 
 ---
@@ -88,25 +89,22 @@ bjj-tracker/
 }
 ```
 
-## 3. Eerlijk over de scrapers ⚠️
+## 3. Hoe de bronnen werken (gecontroleerd op de echte sites, december 2026)
 
-Ik kon Smoothcomp en IBJJF **niet live testen** vanuit de omgeving waarin dit is gebouwd. De
-parse-logica is getest met **nagemaakte** HTML (`tests/test_core.py`). Reken erop dat je na de
-eerste echte run misschien een selector moet bijstellen:
+| Bron | Wat we ophalen | Wat je krijgt |
+|---|---|---|
+| **IBJJF** | De officiële kalender-API `https://ibjjf.com/api/v1/events/calendar.json` (alle toernooien), en per komend toernooi de detailpagina. | Naam, datums, stad, land, zaal, Gi/No-Gi, label *Major*/*Kids*, **alle prijsstappen** (eerste = early bird, dan regular en late), Combo-prijs (Gi + No-Gi), **definitieve registratiedeadline** en de **directe inschrijflink** (app.ibjjfdb.com). |
+| **Smoothcomp** | De lijst `https://smoothcomp.com/en/events/upcoming`, waarin alle komende events als JSON staan (`var events = [...]`). Gefilterd op BJJ Gi (groep 1), BJJ No-Gi (7), Grappling (3) en ADCC (4), in Europese landen. Seminars worden overgeslagen. | Naam, datums, stad, land, Gi/No-Gi, organisator en de **directe link naar de eventpagina** (daar staat ook de inschrijfknop). |
 
-| Bron | Hoe de site werkt | Wat de scraper doet | Als het misgaat |
-|---|---|---|---|
-| **Smoothcomp** | Laravel/JS-site; de lijst kan deels via JavaScript laden. Geen officiële publieke API. | 1) ingesloten JSON (`data-page`, `__NEXT_DATA__`, `window.x=`), 2) links naar `/event/<id>`, 3) per event de detailpagina (JSON-LD + tekstherkenning) | Log toont `Smoothcomp: 0 events in lijst`. Zoek in je browser via DevTools → Network → Fetch/XHR het JSON-verzoek met events en zet die URL in `JSON_ENDPOINTS` in `smoothcomp.py`. |
-| **IBJJF** | Kalender grotendeels server-side HTML; datums **zonder jaartal**. | Links naar `/events/<slug>` + CSS-selector-fallbacks; jaartal wordt slim aangevuld; detailpagina voor deadlines. | Log toont `IBJJF: 0 events`. Inspecteer een toernooi op de kalender en zet de juiste class vooraan in `NAME_SELECTORS` / `DATE_SELECTORS` / `LOCAL_SELECTORS`. |
+**Beperking Smoothcomp:** de detailpagina's van Smoothcomp-events (met early bird en prijzen)
+zitten achter een Cloudflare-botcheck. Die omzeilen we bewust niet. Daarom tonen
+Smoothcomp-toernooien geen early-birddatum: klik op **Bekijk & inschrijven**. Wil je voor een
+specifiek toernooi toch een early-bird-alarm, zet het dan met deadlines in
+`data/manual_tournaments.json`.
 
-- **Deadlines en prijzen** worden herkend via tekstpatronen (`Early bird`, `Regular`, `Late`,
-  `Registration closes`, …) in `base.extract_deadlines`. Dat is heuristiek: niet elk toernooi zal
-  alles opleveren. Op de website staat dan "Deadlines/prijzen niet automatisch gevonden".
-- Als een site Cloudflare/botbescherming aanzet (HTTP 403), helpt een andere User-Agent meestal
-  niet. Dan blijft de oude data staan en kun je toernooien tijdelijk in
-  `data/manual_tournaments.json` zetten.
-- Scrape netjes: 1× per dag, met pauzes tussen verzoeken (`REQUEST_DELAY_SECONDS`). Lees de
-  voorwaarden van de sites; dit is bedoeld voor persoonlijk gebruik.
+Werkt een bron ineens niet meer (status `error` bovenaan de site)? Dan is de site waarschijnlijk
+veranderd. De uitleg bovenin `scrapers/ibjjf.py` en `scrapers/smoothcomp.py` vertelt waar je moet
+kijken. De oude data blijft intussen gewoon staan.
 
 ## 4. Stap voor stap op GitHub zetten
 

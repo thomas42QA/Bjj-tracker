@@ -69,6 +69,7 @@
     <div class="flex flex-wrap items-center gap-4 mt-3 text-sm">
       <label class="flex items-center gap-2"><input id="f-europe" type="checkbox" class="accent-sky-500"> Alleen Europa</label>
       <label class="flex items-center gap-2"><input id="f-closed" type="checkbox" class="accent-sky-500"> Ook gesloten inschrijvingen tonen</label>
+      <label class="flex items-center gap-2"><input id="f-kids" type="checkbox" class="accent-sky-500" checked> Kids-toernooien verbergen</label>
       <button id="f-reset" class="ml-auto text-slate-400 hover:text-white underline underline-offset-2">Filters wissen</button>
     </div>
   </section>
@@ -124,7 +125,7 @@
     return {
       eb, fd,
       start: daysUntil(t.start_date),
-      isNew: seen !== null ? -seen < SETTINGS.new_days : !!t.is_new,
+      isNew: !t.seeded && (seen !== null ? -seen < SETTINGS.new_days : !!t.is_new),
       ebSoon: eb !== null && eb >= 0 && eb <= SETTINGS.early_bird_warning_days,
       ebOpen: eb !== null && eb >= 0,
       regSoon: fd !== null && fd >= 0 && fd <= SETTINGS.registration_warning_days,
@@ -134,7 +135,7 @@
   }
 
   // ---------- Filters ----------
-  const FILTER_IDS = ["f-search", "f-source", "f-country", "f-style", "f-status", "f-sort", "f-europe", "f-closed"];
+  const FILTER_IDS = ["f-search", "f-source", "f-country", "f-style", "f-status", "f-sort", "f-europe", "f-closed", "f-kids"];
   const readFilters = () => Object.fromEntries(FILTER_IDS.map((id) => {
     const el = $(id); return [id, el.type === "checkbox" ? el.checked : el.value];
   }));
@@ -158,6 +159,7 @@
     if (s === "nogi" && !["nogi", "both"].includes(t.style)) return false;
     if (s === "both" && t.style !== "both") return false;
     if (f["f-europe"] && t.region !== "Europa") return false;
+    if (f["f-kids"] && (t.tags || []).includes("kids")) return false;
     if (!f["f-closed"] && d.closed && f["f-status"] !== "new") return false;
     switch (f["f-status"]) {
       case "new": return d.isNew;
@@ -187,6 +189,7 @@
     if (d.ebSoon) out.push(badge("bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40", `⏰ Early bird ${relDays(d.eb)}`, "Early bird loopt bijna af"));
     if (d.regSoon) out.push(badge("bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40", `🚨 Inschrijving sluit ${relDays(d.fd)}`, "Inschrijving sluit bijna"));
     if (d.closed) out.push(badge("bg-slate-700 text-slate-300", "🔒 Gesloten"));
+    if ((t.tags || []).includes("kids")) out.push(badge("bg-slate-700 text-slate-300", "👶 Kids"));
     if (d.major) out.push(badge("bg-violet-500/20 text-violet-300 ring-1 ring-violet-500/40", "🏆 Major"));
     return out.join(" ");
   }
@@ -217,8 +220,23 @@
         <td class="py-1 pr-2">${fmt(reg.final_deadline, { day: "numeric", month: "short" })}</td>
         <td class="py-1 text-right ${countdownClass(d.fd, SETTINGS.registration_warning_days)}">${relDays(d.fd)}</td></tr>`);
     }
-    if (!rows.length) return `<p class="text-xs text-slate-500">Deadlines/prijzen niet automatisch gevonden – check de toernooipagina.</p>`;
-    return `<table class="w-full text-sm">${rows.join("")}</table>`;
+    if (!rows.length) {
+      return t.source === "smoothcomp"
+        ? `<p class="text-xs text-slate-500">💶 Early bird, prijzen en deadlines: zie de Smoothcomp-pagina.</p>`
+        : `<p class="text-xs text-slate-500">Deadlines/prijzen (nog) niet gepubliceerd – check de toernooipagina.</p>`;
+    }
+    // Huidige prijs = eerste prijsstap waarvan de deadline nog niet voorbij is.
+    const main = ["early_bird", "regular", "late"].map((k) => reg[k]).filter((s) => s && s.deadline && s.price != null);
+    const current = main.find((s) => daysUntil(s.deadline) >= 0);
+    const now = current ? `<p class="text-sm mb-1">💶 Nu: <span class="font-semibold text-white">${money(current.price, current.currency)}</span>
+      <span class="text-slate-400">t/m ${fmt(current.deadline, { day: "numeric", month: "short" })}</span></p>` : "";
+    // Extra prijstabellen (bv. IBJJF "Combo" = Gi + No-Gi)
+    const mainLabel = (reg.price_steps || [])[0]?.label;
+    const extra = (reg.price_steps || []).filter((s) => s.label && s.label !== mainLabel);
+    const extraNow = extra.find((s) => daysUntil(s.deadline) >= 0);
+    const extraLine = extraNow ? `<p class="text-xs text-slate-400 mt-1">${esc(/combo/i.test(extraNow.label) ? "Combo (Gi + No-Gi)" : extraNow.label)}: nu
+      ${money(extraNow.price, extraNow.currency)} t/m ${fmt(extraNow.deadline, { day: "numeric", month: "short" })}</p>` : "";
+    return `${now}<table class="w-full text-sm">${rows.join("")}</table>${extraLine}`;
   }
 
   function flightBlock(t) {
@@ -240,8 +258,23 @@
     return `<div class="rounded-lg border border-dashed border-slate-700 px-3 py-2 text-xs">✈️ ${body}</div>`;
   }
 
+  function actionButtons(t, d) {
+    const btn = "flex-1 text-center rounded-lg font-semibold px-3 py-2";
+    const page = safeUrl(t.url);
+    const reg = safeUrl(t.registration_url || "");
+    if (d.closed) {
+      return `<a href="${esc(page)}" target="_blank" rel="noopener" class="${btn} border border-slate-600 hover:border-slate-400">Bekijk pagina ↗</a>`;
+    }
+    if (reg === "#" || reg === page) {
+      return `<a href="${esc(page)}" target="_blank" rel="noopener" class="${btn} bg-sky-600 hover:bg-sky-500 text-white">Bekijk &amp; inschrijven ↗</a>`;
+    }
+    return `<a href="${esc(page)}" target="_blank" rel="noopener" class="${btn} border border-slate-600 hover:border-slate-400">Bekijk pagina ↗</a>
+            <a href="${esc(reg)}" target="_blank" rel="noopener" class="${btn} bg-sky-600 hover:bg-sky-500 text-white">Inschrijven →</a>`;
+  }
+
   function card(t, d) {
-    const place = [t.city, t.country].filter(Boolean).map(esc).join(", ") || "Locatie onbekend";
+    const cityName = t.city && t.city === t.city.toLowerCase() ? t.city.replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : t.city;
+    const place = [cityName, t.country].filter(Boolean).map(esc).join(", ") || "Locatie onbekend";
     const airport = t.nearest_airport ? ` <span class="text-slate-500">· ✈ ${esc(t.nearest_airport)}</span>` : "";
     const startRel = d.start !== null && d.start >= 0 ? `<span class="text-slate-500"> · ${relDays(d.start)}</span>` : "";
     return `<article class="card bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-3">
@@ -260,10 +293,9 @@
       </div>
       ${registrationTable(t, d)}
       ${flightBlock(t)}
-      <div class="mt-auto flex items-center justify-between pt-1 text-xs text-slate-500">
-        <span>Gezien sinds ${fmt(t.first_seen)}</span>
-        <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener"
-           class="rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold px-3 py-1.5">Naar toernooi →</a>
+      <div class="mt-auto pt-1 space-y-2">
+        <div class="flex gap-2 text-sm">${actionButtons(t, d)}</div>
+        <p class="text-xs text-slate-500">Gezien sinds ${fmt(t.first_seen)}</p>
       </div>
     </article>`;
   }

@@ -123,8 +123,12 @@ def merge(previous: dict, fresh: dict[str, list[dict]], statuses: dict[str, dict
         if t.get("first_seen"):
             first_seen_index.setdefault(t["id"], t["first_seen"])
 
+    prev_sources = previous.get("meta", {}).get("sources", {})
     merged: dict[str, dict] = {}
     for source, items in fresh.items():
+        # Eerste geslaagde run van een bron = basisimport: niet alles als NIEUW markeren.
+        initial_import = not (prev_sources.get(source) or {}).get("last_success") and not any(
+            t.get("source") == source for t in old_by_id.values())
         old_count = sum(1 for t in old_by_id.values() if t.get("source") == source)
         if not items and old_count:
             log.warning("%s gaf 0 resultaten (eerder %s) – oude data blijft staan", source, old_count)
@@ -134,6 +138,7 @@ def merge(previous: dict, fresh: dict[str, list[dict]], statuses: dict[str, dict
             t = enrich_static(t)
             old = old_by_id.get(t["id"])
             t["first_seen"] = first_seen_index.get(t["id"]) or today_s
+            t["seeded"] = bool(old.get("seeded")) if old else initial_import
             t["last_seen"] = today_s
             if old:
                 # Info die eerder wél gevonden is niet kwijtraken door een haperende detailpagina.
@@ -184,7 +189,7 @@ def compute_derived(t: dict, today: date) -> dict:
     t["days_until_final_deadline"] = base.days_between(today, reg.get("final_deadline"))
 
     first_seen_days = base.days_between(today, t.get("first_seen"))
-    t["is_new"] = first_seen_days is not None and -first_seen_days < config.NEW_DAYS
+    t["is_new"] = (not t.get("seeded")) and first_seen_days is not None and -first_seen_days < config.NEW_DAYS
 
     eb, fd = t["days_until_early_bird"], t["days_until_final_deadline"]
     t["flags"] = {

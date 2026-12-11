@@ -92,82 +92,100 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(reg["final_deadline"], "2027-02-10")
 
 
-IBJJF_CAL = """
-<html><body><div class="calendar">
- <a href="/events/european-championship-2027" class="event">
-   <div class="date">Jan 21 - Jan 25</div>
-   <div class="name">European IBJJF Jiu-Jitsu Championship 2027</div>
-   <div class="local">Lisbon, Portugal</div>
- </a>
- <a href="/events/paris-open-no-gi-2027"><div class="date">Feb 6*</div>
-   <div class="name">Paris International Open IBJJF Jiu-Jitsu No-Gi Championship 2027</div>
-   <div class="local">Paris, France</div></a>
- <a href="/events/results">Results</a>
-</div></body></html>"""
+# Nagebootst op de echte opbouw (dec 2026): IBJJF calendar.json + detail-HTML,
+# Smoothcomp `var events = [...]` in de lijstpagina.
+IBJJF_API = json.dumps({"infosite_events": [
+    {"id": 3409, "name": "European IBJJF Jiu-Jitsu Championship 2027", "region": "Europe",
+     "intervalDays": "Jan 13* - Jan 23", "year": 2027, "local": "Pavilhão Multiusos de Odivelas",
+     "city": "Odivelas", "status": "published", "pageUrl": "/events/european-2027", "eventGroups": []},
+    {"id": 3487, "name": "London International Open IBJJF Jiu-Jitsu No-Gi Championship 2027", "region": "Europe",
+     "intervalDays": "Feb 13 - Feb 14", "year": 2027, "local": "SportsDock", "city": "London",
+     "status": "published", "pageUrl": "/events/london-nogi-2027",
+     "eventGroups": [{"id": 3, "name": "No-Gi"}, {"id": 5, "name": "International Open"}]},
+    {"id": 1, "name": "Old Open 2024", "region": "Europe", "intervalDays": "Jan 5", "year": 2024,
+     "city": "Paris", "status": "finished", "pageUrl": "/events/old", "eventGroups": []},
+    {"id": 2, "name": "Stale Published 2024", "region": "Asia", "intervalDays": "Jun 28 - Jun 30", "year": 2024,
+     "city": "Chiba", "status": "published", "pageUrl": "/events/stale", "eventGroups": []},
+]})
 
-IBJJF_DETAIL = """<html><body><h1>European IBJJF Jiu-Jitsu Championship 2027</h1>
-<div>Deadlines</div><div>Early registration deadline: Dec 18</div>
-<div>Registration deadline: Jan 8</div><div>Price: €120</div></body></html>"""
+IBJJF_DETAIL = """<html><body>
+<div class="location"><address><div class="local">Pavilhão Multiusos</div>
+<div class="complement">Odivelas</div><div class="country">Portugal</div></address></div>
+<div class="prices"><div class="title">Prices</div>
+ <div class="price"><div class="price-title">Standard</div>
+  <div class="price-string">$140.00 (USD)   until December 20th, 2026</div>
+  <div class="price-string">$173.00 (USD)   until January 3rd, 2027</div></div>
+ <div class="price"><div class="price-title">European 2027 - Combo</div>
+  <div class="price-string">$245.00 (USD)   until December 20th, 2026</div></div>
+</div>
+<div class="registration-deadline"><div class="description">Registration deadline</div>
+ <div class="date">January 3rd, 2027 <div class="collapse"><p>Before registering, until May 1st, 2027</p></div></div></div>
+<a class="btn" href="https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3409">Register now</a>
+</body></html>"""
 
-SC_LIST = """<html><body>
-<div id="app" data-page='{"props":{"events":[
-  {"id":1111,"title":"Dutch Open Grappling 2027","startDate":"2027-02-20","endDate":"2027-02-21","city":"Rotterdam","country":{"name":"Netherlands"},"sport":"Brazilian Jiu-Jitsu"},
-  {"id":2222,"title":"Texas Judo Cup","startDate":"2027-02-20","city":"Austin","country":"United States","sport":"Judo"},
-  {"id":3333,"title":"Berlin Submission Only","startDate":"2027-03-05","city":"Berlin","country":"DE","sport":"Grappling"}
-]}}'></div></body></html>"""
-
-SC_DETAIL_1111 = """<html><head>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent",
-"name":"Dutch Open Grappling 2027","startDate":"2027-02-20","endDate":"2027-02-21",
-"location":{"@type":"Place","name":"Topsportcentrum","address":{"addressLocality":"Rotterdam","addressCountry":"NL"}},
-"offers":[{"price":"40","priceCurrency":"EUR","validThrough":"2026-12-15"},
-          {"price":"55","priceCurrency":"EUR","validThrough":"2027-02-01"},
-          {"price":"70","priceCurrency":"EUR","validThrough":"2027-02-14"}]}</script>
-</head><body>Gi and No-Gi divisions</body></html>"""
-
-SC_DETAIL_3333 = """<html><body><h1>Berlin Submission Only</h1>
-<p>Early bird price € 30 until 2027-01-31</p><p>Registration closes 2027-03-01</p></body></html>"""
+SC_EVENTS = [
+    {"id": 1111, "title": "Dutch Open 2027", "url": "https://bjjfnl.smoothcomp.com/en/event/1111",
+     "eventEnded": False, "location_country": "NL", "location_city": "Rotterdam, Zuid-Holland",
+     "categoryGroups": ["1", "7"], "startdate": "2027-02-20", "enddate": "2027-02-21"},
+    {"id": 2222, "title": "Texas Judo Cup", "url": "https://smoothcomp.com/en/event/2222", "eventEnded": False,
+     "location_country": "US", "location_city": "Austin", "categoryGroups": ["26"], "startdate": "2027-02-20", "enddate": "2027-02-20"},
+    {"id": 3333, "title": "Berlin Submission Only", "url": "https://smoothcomp.com/en/event/3333", "eventEnded": False,
+     "location_country": "DE", "location_city": "Berlin", "categoryGroups": ["3"], "startdate": "2027-03-05", "enddate": "2027-03-05"},
+    {"id": 4444, "title": "Miami BJJ Open", "url": "https://smoothcomp.com/en/event/4444", "eventEnded": False,
+     "location_country": "US", "location_city": "Miami", "categoryGroups": ["1"], "startdate": "2027-03-05", "enddate": "2027-03-05"},
+    {"id": 5555, "title": "Ben Docter Back-Attack Seminar", "url": "https://smoothcomp.com/en/event/5555", "eventEnded": False,
+     "location_country": "NL", "location_city": "Utrecht", "categoryGroups": ["7"], "startdate": "2027-03-05", "enddate": "2027-03-05"},
+    {"id": 6666, "title": "Judo Cup Amsterdam", "url": "https://smoothcomp.com/en/event/6666", "eventEnded": False,
+     "location_country": "NL", "location_city": "Amsterdam", "categoryGroups": ["26"], "startdate": "2027-03-05", "enddate": "2027-03-05"},
+]
+SC_LIST = ("<html><head><script>var searchData = {tab: 'upcoming'}\n var events = "
+           + json.dumps(SC_EVENTS) + "\n</script></head><body></body></html>")
 
 
 class ScraperTests(unittest.TestCase):
     def test_ibjjf(self):
-        pages = {ibjjf.CALENDAR_URL: IBJJF_CAL,
-                 "https://ibjjf.com/events/european-championship-2027": IBJJF_DETAIL}
+        pages = {ibjjf.CALENDAR_API: IBJJF_API,
+                 "https://ibjjf.com/events/european-2027": IBJJF_DETAIL}
         with mock.patch.object(base, "fetch", fake_fetch(pages)), \
              mock.patch.object(base, "today_local", return_value=REF):
             items = ibjjf.scrape(None)
         by_id = {t["id"]: t for t in items}
-        self.assertEqual(len(items), 2)
-        euro = by_id["ibjjf:european-championship-2027"]
+        self.assertEqual(set(by_id), {"ibjjf:3409", "ibjjf:3487"})  # afgelopen/oude eruit
+        euro = by_id["ibjjf:3409"]
+        self.assertEqual((euro["start_date"], euro["end_date"]), ("2027-01-13", "2027-01-23"))
         self.assertEqual(euro["country_code"], "PT")
-        self.assertEqual(euro["city"], "Lisbon")
-        self.assertEqual(euro["start_date"], "2027-01-21")
+        self.assertEqual(euro["region"], "Europa")
         self.assertEqual(euro["style"], "gi")
         self.assertIn("major", euro["tags"])
-        self.assertEqual(euro["registration"]["early_bird"]["deadline"], "2026-12-18")
-        self.assertEqual(euro["registration"]["final_deadline"], "2027-01-08")
-        paris = by_id["ibjjf:paris-open-no-gi-2027"]
-        self.assertEqual(paris["style"], "nogi")
-        self.assertEqual(paris["start_date"], "2027-02-06")
+        reg = euro["registration"]
+        self.assertEqual(reg["early_bird"], {"deadline": "2026-12-20", "price": 140.0, "currency": "USD"})
+        self.assertEqual(reg["regular"]["price"], 173.0)
+        self.assertEqual(reg["final_deadline"], "2027-01-03")
+        self.assertEqual(reg["price_steps"][-1]["label"], "European 2027 - Combo")
+        self.assertIn("ibjjfdb.com", euro["registration_url"])
+        london = by_id["ibjjf:3487"]  # detailpagina faalt -> toch basisinfo
+        self.assertEqual(london["style"], "nogi")
+        self.assertEqual(london["country_code"], "GB")
+        self.assertEqual(london["url"], "https://ibjjf.com/events/london-nogi-2027")
+
+    def test_ibjjf_dates_over_new_year(self):
+        self.assertEqual(ibjjf._event_dates({"year": 2026, "intervalDays": "Dec 30 - Jan 2"}),
+                         ("2026-12-30", "2027-01-02"))
+        self.assertEqual(ibjjf._event_dates({"year": 2027, "intervalDays": "Nov 9"}),
+                         ("2027-11-09", "2027-11-09"))
 
     def test_smoothcomp(self):
-        pages = {smoothcomp.LIST_URL: SC_LIST,
-                 "https://smoothcomp.com/en/event/1111": SC_DETAIL_1111,
-                 "https://smoothcomp.com/en/event/3333": SC_DETAIL_3333}
-        with mock.patch.object(base, "fetch", fake_fetch(pages)):
+        with mock.patch.object(base, "fetch", fake_fetch({smoothcomp.LIST_URL: SC_LIST})):
             items = smoothcomp.scrape(None)
         by_id = {t["id"]: t for t in items}
-        self.assertEqual(set(by_id), {"smoothcomp:1111", "smoothcomp:3333"})  # judo/VS eruit
+        # judo, VS en seminar eruit
+        self.assertEqual(set(by_id), {"smoothcomp:1111", "smoothcomp:3333"})
         dutch = by_id["smoothcomp:1111"]
-        self.assertEqual(dutch["country_code"], "NL")
-        self.assertEqual(dutch["venue"], "Topsportcentrum")
+        self.assertEqual((dutch["country_code"], dutch["city"]), ("NL", "Rotterdam"))
         self.assertEqual(dutch["style"], "both")
-        self.assertEqual(dutch["registration"]["early_bird"]["price"], 40.0)
-        self.assertEqual(dutch["registration"]["final_deadline"], "2027-02-14")
-        berlin = by_id["smoothcomp:3333"]
-        self.assertEqual(berlin["style"], "nogi")
-        self.assertEqual(berlin["registration"]["early_bird"]["deadline"], "2027-01-31")
-        self.assertEqual(berlin["registration"]["final_deadline"], "2027-03-01")
+        self.assertEqual(dutch["organizer"], "BJJFNL")
+        self.assertEqual(dutch["end_date"], "2027-02-21")
+        self.assertEqual(by_id["smoothcomp:3333"]["style"], "nogi")
 
 
 class MergeTests(unittest.TestCase):
@@ -177,7 +195,7 @@ class MergeTests(unittest.TestCase):
         return base.make_tournament(src, sid, kw.pop("name", tid), "https://x", **kw)
 
     def test_first_seen_and_new(self):
-        prev = {"tournaments": [], "meta": {}}
+        prev = {"tournaments": [], "meta": {"sources": {"ibjjf": {"last_success": "2026-12-01"}}}}
         fresh = {"ibjjf": [self._t("ibjjf:a")]}
         st = {"ibjjf": {"status": "ok", "count": 1}}
         day1 = date(2027, 1, 1)
@@ -221,6 +239,17 @@ class MergeTests(unittest.TestCase):
         self.assertTrue(out[0]["flags"]["early_bird_closing_soon"])
         self.assertFalse(out[0]["flags"]["registration_closing_soon"])
 
+
+
+
+class InitialImportTests(unittest.TestCase):
+    def test_first_import_not_new(self):
+        t = base.make_tournament("ibjjf", "a", "A", "https://x", start_date="2027-03-01")
+        st = {"ibjjf": {"status": "ok", "count": 1}}
+        out = [run_all.compute_derived(x, date(2027, 1, 1))
+               for x in run_all.merge({"tournaments": [], "meta": {}}, {"ibjjf": [t]}, st, date(2027, 1, 1))]
+        self.assertFalse(out[0]["is_new"])
+        self.assertTrue(out[0]["seeded"])
 
 if __name__ == "__main__":
     unittest.main()
