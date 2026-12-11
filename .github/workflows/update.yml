@@ -1,0 +1,77 @@
+name: Update toernooien
+
+on:
+  schedule:
+    # Dagelijks om 05:17 UTC (06:17 NL-wintertijd / 07:17 zomertijd).
+    # Bewust niet op het hele uur: dan is GitHub het drukst.
+    - cron: "17 5 * * *"
+  workflow_dispatch:        # handmatig starten via tab "Actions" -> "Run workflow"
+  push:
+    branches: [main]        # website meteen opnieuw publiceren na een wijziging
+
+permissions:
+  contents: write           # om data/tournaments.json te committen
+  pages: write              # om GitHub Pages te publiceren
+  id-token: write
+
+concurrency:
+  group: toernooiradar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Dependencies installeren
+        run: pip install -r requirements.txt
+
+      - name: Offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Toernooien ophalen
+        env:
+          PYTHONUNBUFFERED: "1"
+          # Vluchtprijzen (later): maak eerst een repository secret FLIGHT_API_KEY aan.
+          # FLIGHT_PROVIDER: myapi
+          # FLIGHT_API_KEY: ${{ secrets.FLIGHT_API_KEY }}
+        run: python run_all.py
+
+      - name: Wijzigingen committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tournaments.json
+          if git diff --staged --quiet; then
+            echo "Geen wijzigingen in de data."
+          else
+            git commit -m "Toernooidata bijgewerkt ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Pages configureren
+        uses: actions/configure-pages@v5
+
+      - name: Website-bestanden klaarzetten
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publiceren op GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

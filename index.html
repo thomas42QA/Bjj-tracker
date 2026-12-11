@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BJJ Toernooiradar</title>
+  <meta name="description" content="Persoonlijke radar voor BJJ- en grapplingtoernooien in Nederland, Europa en de IBJJF-kalender.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-feature-settings: "tnum"; }
+    .card { transition: border-color .15s, transform .15s; }
+    .card:hover { border-color: rgb(100 116 139); }
+    select, input { color-scheme: dark; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen">
+
+<header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-20">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+    <h1 class="text-xl font-bold tracking-tight">🥋 BJJ Toernooiradar</h1>
+    <p id="updated" class="text-sm text-slate-400">Laden…</p>
+    <div id="sources" class="flex flex-wrap gap-2 ml-auto text-xs"></div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+  <!-- Kerncijfers (klikbaar als snelfilter) -->
+  <section id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3"></section>
+
+  <!-- Filters -->
+  <section class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 text-sm">
+      <label class="col-span-2 flex flex-col gap-1">
+        <span class="text-slate-400">Zoeken</span>
+        <input id="f-search" type="search" placeholder="Naam, stad, organisatie…"
+               class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 focus:outline-none focus:border-sky-500">
+      </label>
+      <label class="flex flex-col gap-1"><span class="text-slate-400">Bron</span>
+        <select id="f-source" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-2"></select></label>
+      <label class="flex flex-col gap-1"><span class="text-slate-400">Land</span>
+        <select id="f-country" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-2"></select></label>
+      <label class="flex flex-col gap-1"><span class="text-slate-400">Gi / No-Gi</span>
+        <select id="f-style" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-2">
+          <option value="">Alles</option>
+          <option value="gi">Gi (incl. beide)</option>
+          <option value="nogi">No-Gi (incl. beide)</option>
+          <option value="both">Alleen Gi + No-Gi</option>
+        </select></label>
+      <label class="flex flex-col gap-1"><span class="text-slate-400">Status</span>
+        <select id="f-status" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-2">
+          <option value="">Alles</option>
+          <option value="new">🆕 Nieuw</option>
+          <option value="eb_soon">⏰ Early bird loopt bijna af</option>
+          <option value="eb_open">💸 Early bird nog geldig</option>
+          <option value="reg_soon">🚨 Inschrijving sluit bijna</option>
+          <option value="open">✅ Inschrijving open</option>
+          <option value="major">🏆 Grote toernooien</option>
+        </select></label>
+      <label class="flex flex-col gap-1"><span class="text-slate-400">Sorteren</span>
+        <select id="f-sort" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-2">
+          <option value="date">Toernooidatum</option>
+          <option value="eb">Early bird deadline</option>
+          <option value="deadline">Inschrijfdeadline</option>
+          <option value="new">Nieuwste eerst</option>
+        </select></label>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 mt-3 text-sm">
+      <label class="flex items-center gap-2"><input id="f-europe" type="checkbox" class="accent-sky-500"> Alleen Europa</label>
+      <label class="flex items-center gap-2"><input id="f-closed" type="checkbox" class="accent-sky-500"> Ook gesloten inschrijvingen tonen</label>
+      <button id="f-reset" class="ml-auto text-slate-400 hover:text-white underline underline-offset-2">Filters wissen</button>
+    </div>
+  </section>
+
+  <p id="count" class="text-sm text-slate-400"></p>
+  <section id="list" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></section>
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 py-8 text-xs text-slate-500">
+  Data automatisch opgehaald van Smoothcomp en IBJJF via GitHub Actions. Deadlines en prijzen worden
+  automatisch herkend en kunnen fouten bevatten: controleer altijd de officiële toernooipagina.
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const DATA_URL = "data/tournaments.json";
+  const STORAGE_KEY = "bjj-radar-filters-v1";
+  const SOURCE_LABELS = { smoothcomp: "Smoothcomp", ibjjf: "IBJJF", manual: "Handmatig" };
+  const STYLE_LABELS = { gi: "Gi", nogi: "No-Gi", both: "Gi + No-Gi", unknown: "Gi/No-Gi onbekend" };
+  const STEP_LABELS = { early_bird: "Early bird", regular: "Regular", late: "Late" };
+
+  let DATA = { meta: {}, tournaments: [] };
+  let SETTINGS = { new_days: 7, early_bird_warning_days: 7, registration_warning_days: 7 };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
+
+  // ---------- Datums: altijd t.o.v. vandaag in de browser (data kan een dag oud zijn) ----------
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const toDate = (iso) => { if (!iso) return null; const [y, m, d] = iso.slice(0, 10).split("-").map(Number); return new Date(y, m - 1, d); };
+  const daysUntil = (iso) => { const d = toDate(iso); return d ? Math.round((d - today) / 86400000) : null; };
+  const fmt = (iso, opts = { day: "numeric", month: "short", year: "numeric" }) =>
+    iso ? toDate(iso).toLocaleDateString("nl-NL", opts) : "–";
+  const fmtRange = (a, b) => {
+    if (!a) return "Datum onbekend";
+    if (!b || a === b) return fmt(a, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    return `${fmt(a, { day: "numeric", month: "short" })} – ${fmt(b)}`;
+  };
+  const relDays = (n) => n === null ? "" : n === 0 ? "vandaag" : n === 1 ? "morgen" : n < 0 ? `${-n} d geleden` : `over ${n} d`;
+  const money = (p, c) => p == null ? "" : new Intl.NumberFormat("nl-NL", { style: "currency", currency: c || "EUR", maximumFractionDigits: 0 }).format(p);
+  const flag = (code) => code && code.length === 2 ? String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "🌍";
+
+  // ---------- Afgeleide velden ----------
+  function derive(t) {
+    const reg = t.registration || {};
+    const eb = daysUntil(reg.early_bird?.deadline);
+    const fd = daysUntil(reg.final_deadline);
+    const seen = daysUntil(t.first_seen);
+    return {
+      eb, fd,
+      start: daysUntil(t.start_date),
+      isNew: seen !== null ? -seen < SETTINGS.new_days : !!t.is_new,
+      ebSoon: eb !== null && eb >= 0 && eb <= SETTINGS.early_bird_warning_days,
+      ebOpen: eb !== null && eb >= 0,
+      regSoon: fd !== null && fd >= 0 && fd <= SETTINGS.registration_warning_days,
+      closed: (fd !== null && fd < 0) || reg.status === "closed",
+      major: (t.tags || []).includes("major"),
+    };
+  }
+
+  // ---------- Filters ----------
+  const FILTER_IDS = ["f-search", "f-source", "f-country", "f-style", "f-status", "f-sort", "f-europe", "f-closed"];
+  const readFilters = () => Object.fromEntries(FILTER_IDS.map((id) => {
+    const el = $(id); return [id, el.type === "checkbox" ? el.checked : el.value];
+  }));
+  const writeFilters = (f) => FILTER_IDS.forEach((id) => {
+    const el = $(id); if (!(id in f)) return;
+    if (el.type === "checkbox") el.checked = !!f[id]; else el.value = f[id];
+  });
+
+  function fillSelect(id, entries, allLabel) {
+    $(id).innerHTML = `<option value="">${allLabel}</option>` +
+      entries.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+  }
+
+  function matches(t, d, f) {
+    const q = f["f-search"].trim().toLowerCase();
+    if (q && ![t.name, t.city, t.country, t.organizer, t.venue].join(" ").toLowerCase().includes(q)) return false;
+    if (f["f-source"] && t.source !== f["f-source"]) return false;
+    if (f["f-country"] && t.country_code !== f["f-country"]) return false;
+    const s = f["f-style"];
+    if (s === "gi" && !["gi", "both"].includes(t.style)) return false;
+    if (s === "nogi" && !["nogi", "both"].includes(t.style)) return false;
+    if (s === "both" && t.style !== "both") return false;
+    if (f["f-europe"] && t.region !== "Europa") return false;
+    if (!f["f-closed"] && d.closed && f["f-status"] !== "new") return false;
+    switch (f["f-status"]) {
+      case "new": return d.isNew;
+      case "eb_soon": return d.ebSoon;
+      case "eb_open": return d.ebOpen;
+      case "reg_soon": return d.regSoon;
+      case "open": return !d.closed;
+      case "major": return d.major;
+    }
+    return true;
+  }
+
+  const SORTERS = {
+    date: (a, b) => (a.t.start_date || "9").localeCompare(b.t.start_date || "9"),
+    eb: (a, b) => (a.d.ebOpen ? a.d.eb : 1e6) - (b.d.ebOpen ? b.d.eb : 1e6) || SORTERS.date(a, b),
+    deadline: (a, b) => (a.d.fd ?? 1e6) - (b.d.fd ?? 1e6) || SORTERS.date(a, b),
+    new: (a, b) => (b.t.first_seen || "").localeCompare(a.t.first_seen || "") || SORTERS.date(a, b),
+  };
+
+  // ---------- Weergave ----------
+  const badge = (cls, text, title = "") =>
+    `<span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${cls}" title="${esc(title)}">${text}</span>`;
+
+  function badges(t, d) {
+    const out = [];
+    if (d.isNew) out.push(badge("bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40", "🆕 NIEUW", `Voor het eerst gezien op ${fmt(t.first_seen)}`));
+    if (d.ebSoon) out.push(badge("bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40", `⏰ Early bird ${relDays(d.eb)}`, "Early bird loopt bijna af"));
+    if (d.regSoon) out.push(badge("bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40", `🚨 Inschrijving sluit ${relDays(d.fd)}`, "Inschrijving sluit bijna"));
+    if (d.closed) out.push(badge("bg-slate-700 text-slate-300", "🔒 Gesloten"));
+    if (d.major) out.push(badge("bg-violet-500/20 text-violet-300 ring-1 ring-violet-500/40", "🏆 Major"));
+    return out.join(" ");
+  }
+
+  function countdownClass(n, warnDays) {
+    if (n === null) return "text-slate-500";
+    if (n < 0) return "text-slate-500 line-through";
+    if (n <= warnDays) return "text-amber-300 font-semibold";
+    return "text-slate-300";
+  }
+
+  function registrationTable(t, d) {
+    const reg = t.registration || {};
+    const rows = [];
+    for (const key of ["early_bird", "regular", "late"]) {
+      const s = reg[key] || {};
+      if (!s.deadline && s.price == null) continue;
+      const n = daysUntil(s.deadline);
+      rows.push(`<tr>
+        <td class="py-1 pr-2 text-slate-400">${STEP_LABELS[key]}</td>
+        <td class="py-1 pr-2">${money(s.price, s.currency) || '<span class="text-slate-600">–</span>'}</td>
+        <td class="py-1 pr-2">${s.deadline ? "t/m " + fmt(s.deadline, { day: "numeric", month: "short" }) : ""}</td>
+        <td class="py-1 text-right ${countdownClass(n, SETTINGS.early_bird_warning_days)}">${relDays(n)}</td></tr>`);
+    }
+    if (reg.final_deadline) {
+      rows.push(`<tr class="border-t border-slate-800">
+        <td class="py-1 pr-2 text-slate-400">Definitief</td><td></td>
+        <td class="py-1 pr-2">${fmt(reg.final_deadline, { day: "numeric", month: "short" })}</td>
+        <td class="py-1 text-right ${countdownClass(d.fd, SETTINGS.registration_warning_days)}">${relDays(d.fd)}</td></tr>`);
+    }
+    if (!rows.length) return `<p class="text-xs text-slate-500">Deadlines/prijzen niet automatisch gevonden – check de toernooipagina.</p>`;
+    return `<table class="w-full text-sm">${rows.join("")}</table>`;
+  }
+
+  function flightBlock(t) {
+    const fl = t.flight_lookup || {};
+    if (fl.status === "not_needed") {
+      return `<div class="text-xs text-slate-500">🚗 Geen vlucht nodig (auto/trein)</div>`;
+    }
+    let body;
+    if (fl.status === "ok" && fl.cheapest) {
+      body = `<span class="font-semibold text-sky-300">vanaf ${money(fl.cheapest.price, fl.cheapest.currency)}</span>
+              <span class="text-slate-500">(${esc(fl.cheapest.origin)} → ${esc(fl.destination_airport)}, ${fmt(fl.last_checked)})</span>`;
+    } else {
+      const links = Object.entries(fl.search_links || {}).map(([o, u]) =>
+        `<a class="underline hover:text-white" target="_blank" rel="noopener" href="${esc(safeUrl(u))}">${esc(o)}</a>`).join(" · ");
+      body = `<span class="text-slate-400">Vluchtprijs: <em>binnenkort</em></span>` +
+        (fl.destination_airport ? ` <span class="text-slate-500">→ ${esc(fl.destination_airport)}</span>` : "") +
+        (links ? `<div class="mt-1 text-slate-500">Handmatig zoeken vanaf ${links}</div>` : "");
+    }
+    return `<div class="rounded-lg border border-dashed border-slate-700 px-3 py-2 text-xs">✈️ ${body}</div>`;
+  }
+
+  function card(t, d) {
+    const place = [t.city, t.country].filter(Boolean).map(esc).join(", ") || "Locatie onbekend";
+    const airport = t.nearest_airport ? ` <span class="text-slate-500">· ✈ ${esc(t.nearest_airport)}</span>` : "";
+    const startRel = d.start !== null && d.start >= 0 ? `<span class="text-slate-500"> · ${relDays(d.start)}</span>` : "";
+    return `<article class="card bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap gap-1.5 min-h-[1.25rem]">${badges(t, d)}</div>
+      <div>
+        <h2 class="font-semibold leading-snug text-white">
+          <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener" class="hover:text-sky-300">${esc(t.name)}</a></h2>
+        <p class="text-sm text-slate-300 mt-1">📅 ${fmtRange(t.start_date, t.end_date)}${startRel}</p>
+        <p class="text-sm text-slate-300">${flag(t.country_code)} ${place}${airport}</p>
+        ${t.venue ? `<p class="text-xs text-slate-500">${esc(t.venue)}</p>` : ""}
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <span class="rounded bg-slate-800 px-2 py-0.5">${esc(STYLE_LABELS[t.style] || t.style)}</span>
+        <span class="rounded bg-slate-800 px-2 py-0.5">${esc(SOURCE_LABELS[t.source] || t.source)}</span>
+        ${t.organizer && t.organizer !== SOURCE_LABELS[t.source] ? `<span class="rounded bg-slate-800 px-2 py-0.5">${esc(t.organizer)}</span>` : ""}
+      </div>
+      ${registrationTable(t, d)}
+      ${flightBlock(t)}
+      <div class="mt-auto flex items-center justify-between pt-1 text-xs text-slate-500">
+        <span>Gezien sinds ${fmt(t.first_seen)}</span>
+        <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener"
+           class="rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold px-3 py-1.5">Naar toernooi →</a>
+      </div>
+    </article>`;
+  }
+
+  function renderStats(items) {
+    const n = (fn) => items.filter(fn).length;
+    const open = items.filter(({ d }) => !d.closed);
+    const tiles = [
+      ["", "Toernooien (open)", open.length, "text-white"],
+      ["new", "🆕 Nieuw", n(({ d }) => d.isNew), "text-emerald-300"],
+      ["eb_soon", "⏰ Early bird bijna af", n(({ d }) => d.ebSoon), "text-amber-300"],
+      ["reg_soon", "🚨 Inschrijving sluit bijna", n(({ d }) => d.regSoon), "text-rose-300"],
+    ];
+    $("stats").innerHTML = tiles.map(([status, label, value, cls]) =>
+      `<button data-status="${status}" class="text-left bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-xl p-4">
+        <div class="text-2xl font-bold ${cls}">${value}</div><div class="text-xs text-slate-400">${label}</div></button>`).join("");
+    $("stats").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      $("f-status").value = b.dataset.status; update();
+    }));
+  }
+
+  function render() {
+    const f = readFilters();
+    const all = DATA.tournaments.map((t) => ({ t, d: derive(t) }));
+    renderStats(all);
+    const shown = all.filter(({ t, d }) => matches(t, d, f)).sort(SORTERS[f["f-sort"]] || SORTERS.date);
+    $("count").textContent = `${shown.length} van ${all.length} toernooien`;
+    $("list").innerHTML = shown.length ? shown.map(({ t, d }) => card(t, d)).join("") :
+      `<div class="col-span-full text-center text-slate-400 py-16">${all.length ?
+        "Geen toernooien met deze filters." :
+        "Nog geen data. Draai de GitHub Action ‘Update toernooien’ (tab Actions → Run workflow)."}</div>`;
+  }
+
+  function update() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(readFilters()));
+    render();
+  }
+
+  function renderHeader() {
+    const m = DATA.meta || {};
+    $("updated").textContent = m.generated_at
+      ? `Bijgewerkt: ${new Date(m.generated_at).toLocaleString("nl-NL", { dateStyle: "medium", timeStyle: "short" })}`
+      : "Nog niet bijgewerkt";
+    const colors = { ok: "bg-emerald-500/15 text-emerald-300", warning: "bg-amber-500/15 text-amber-300", error: "bg-rose-500/15 text-rose-300" };
+    $("sources").innerHTML = Object.entries(m.sources || {}).map(([name, s]) =>
+      `<span class="rounded-full px-2 py-1 ${colors[s.status] || "bg-slate-800"}" title="${esc(s.error || "")}">
+        ${esc(SOURCE_LABELS[name] || name)}: ${s.status === "ok" ? s.count : esc(s.status)}</span>`).join("");
+  }
+
+  async function init() {
+    try {
+      const res = await fetch(`${DATA_URL}?v=${Date.now()}`);
+      if (!res.ok) throw new Error(res.status);
+      DATA = await res.json();
+    } catch (e) {
+      $("updated").textContent = "Kon data/tournaments.json niet laden (" + e.message + ")";
+    }
+    DATA.tournaments = DATA.tournaments || [];
+    SETTINGS = { ...SETTINGS, ...(DATA.meta?.settings || {}) };
+
+    const sources = [...new Set(DATA.tournaments.map((t) => t.source))].sort();
+    fillSelect("f-source", sources.map((s) => [s, SOURCE_LABELS[s] || s]), "Alle bronnen");
+    const countries = new Map();
+    DATA.tournaments.forEach((t) => t.country_code && countries.set(t.country_code, t.country || t.country_code));
+    fillSelect("f-country", [...countries].sort((a, b) => a[1].localeCompare(b[1], "nl"))
+      .map(([c, n]) => [c, `${flag(c)} ${n}`]), "Alle landen");
+
+    try { writeFilters(JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")); } catch { /* negeren */ }
+    FILTER_IDS.forEach((id) => $(id).addEventListener(id === "f-search" ? "input" : "change", update));
+    $("f-reset").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEY); location.reload(); });
+
+    renderHeader();
+    render();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
