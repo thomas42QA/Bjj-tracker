@@ -1,10 +1,44 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": null,
+    "generated_at": "2026-12-11T19:27:30+00:00",
+    "generated_for_date": "2026-12-11",
     "count": 0,
-    "settings": {"new_days": 7, "early_bird_warning_days": 7, "registration_warning_days": 7, "home_airports": ["AMS", "EIN"]},
-    "sources": {},
+    "settings": {
+      "new_days": 7,
+      "early_bird_warning_days": 7,
+      "registration_warning_days": 7,
+      "home_airports": [
+        "AMS",
+        "EIN"
+      ]
+    },
+    "sources": {
+      "smoothcomp": {
+        "status": "error",
+        "count": 0,
+        "error": "RuntimeError: Smoothcomp: 0 events in lijst – site-opbouw veranderd? Zie uitleg bovenin smoothcomp.py",
+        "duration_s": 2.1,
+        "checked_at": "2026-12-11T19:27:30+00:00",
+        "last_success": null
+      },
+      "ibjjf": {
+        "status": "error",
+        "count": 0,
+        "error": "RuntimeError: IBJJF: 0 events gevonden – selectors aanpassen? Zie uitleg bovenin ibjjf.py",
+        "duration_s": 0.5,
+        "checked_at": "2026-12-11T19:27:30+00:00",
+        "last_success": null
+      },
+      "manual": {
+        "status": "ok",
+        "count": 0,
+        "error": null,
+        "duration_s": 0.0,
+        "checked_at": "2026-12-11T19:27:30+00:00",
+        "last_success": "2026-12-11T19:27:30+00:00"
+      }
+    },
     "first_seen_index": {}
   },
   "tournaments": []
