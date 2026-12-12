@@ -1,9 +1,9 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-11T19:48:27+00:00",
-    "generated_for_date": "2026-12-11",
-    "count": 447,
+    "generated_at": "2026-12-12T20:51:19+00:00",
+    "generated_for_date": "2026-12-12",
+    "count": 452,
     "settings": {
       "new_days": 7,
       "early_bird_warning_days": 7,
@@ -16,27 +16,27 @@
     "sources": {
       "smoothcomp": {
         "status": "ok",
-        "count": 382,
+        "count": 374,
         "error": null,
-        "duration_s": 2.3,
-        "checked_at": "2026-12-11T19:48:27+00:00",
-        "last_success": "2026-12-11T19:48:27+00:00"
+        "duration_s": 2.0,
+        "checked_at": "2026-12-12T20:51:19+00:00",
+        "last_success": "2026-12-12T20:51:19+00:00"
       },
       "ibjjf": {
         "status": "ok",
-        "count": 65,
+        "count": 64,
         "error": null,
-        "duration_s": 94.2,
-        "checked_at": "2026-12-11T19:48:27+00:00",
-        "last_success": "2026-12-11T19:48:27+00:00"
+        "duration_s": 98.4,
+        "checked_at": "2026-12-12T20:51:19+00:00",
+        "last_success": "2026-12-12T20:51:19+00:00"
       },
       "manual": {
         "status": "ok",
         "count": 0,
         "error": null,
         "duration_s": 0.0,
-        "checked_at": "2026-12-11T19:48:27+00:00",
-        "last_success": "2026-12-11T19:48:27+00:00"
+        "checked_at": "2026-12-12T20:51:19+00:00",
+        "last_success": "2026-12-12T20:51:19+00:00"
       }
     },
     "first_seen_index": {
@@ -486,7 +486,12 @@
       "ibjjf:3510": "2026-12-11",
       "ibjjf:3527": "2026-12-11",
       "ibjjf:3528": "2026-12-11",
-      "ibjjf:3529": "2026-12-11"
+      "ibjjf:3529": "2026-12-11",
+      "smoothcomp:36782": "2026-12-12",
+      "smoothcomp:37173": "2026-12-12",
+      "smoothcomp:37183": "2026-12-12",
+      "smoothcomp:36281": "2026-12-12",
+      "smoothcomp:37180": "2026-12-12"
     }
   },
   "tournaments": [
@@ -550,12 +555,12 @@
         "status": "closed"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": -1,
-      "days_until_early_bird": -110,
-      "days_until_final_deadline": -12,
+      "days_until_start": -2,
+      "days_until_early_bird": -111,
+      "days_until_final_deadline": -13,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -651,9 +656,9 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 0,
-      "days_until_early_bird": -30,
-      "days_until_final_deadline": -12,
+      "days_until_start": -1,
+      "days_until_early_bird": -31,
+      "days_until_final_deadline": -13,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -721,10 +726,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -797,7 +802,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -864,10 +869,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -934,10 +939,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1004,10 +1009,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1080,7 +1085,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1150,10 +1155,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1223,10 +1228,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1296,7 +1301,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1366,7 +1371,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1433,10 +1438,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1506,7 +1511,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1573,10 +1578,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1646,7 +1651,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1719,7 +1724,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1811,12 +1816,12 @@
         "status": "closed"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
-      "days_until_early_bird": -30,
-      "days_until_final_deadline": -12,
+      "days_until_start": 0,
+      "days_until_early_bird": -31,
+      "days_until_final_deadline": -13,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -1887,7 +1892,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -1954,10 +1959,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2027,7 +2032,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2097,7 +2102,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2164,10 +2169,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2234,10 +2239,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2304,10 +2309,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2374,10 +2379,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2444,10 +2449,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2517,7 +2522,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2588,7 +2593,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2658,7 +2663,7 @@
       "last_seen": "2026-12-11",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 1,
+      "days_until_start": 0,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2725,10 +2730,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2798,10 +2803,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2871,10 +2876,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -2944,10 +2949,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3014,10 +3019,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3062,7 +3067,7 @@
       "venue": null,
       "region": "Europa",
       "nearest_airport": null,
-      "style": "both",
+      "style": "gi",
       "tags": [
         "europe"
       ],
@@ -3087,10 +3092,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3157,10 +3162,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3230,10 +3235,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3300,10 +3305,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3370,10 +3375,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3443,10 +3448,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3516,10 +3521,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3589,10 +3594,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3659,10 +3664,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3732,10 +3737,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3802,10 +3807,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3876,10 +3881,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 2,
+      "days_until_start": 1,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -3947,10 +3952,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 7,
+      "days_until_start": 6,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4018,10 +4023,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4091,10 +4096,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4161,10 +4166,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4234,10 +4239,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4307,10 +4312,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4380,10 +4385,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4450,10 +4455,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4520,10 +4525,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4546,6 +4551,79 @@
         "search_links": {
           "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+LCA+on+2026-12-18+returning+2026-12-20",
           "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+LCA+on+2026-12-18+returning+2026-12-20"
+        },
+        "provider": null,
+        "last_checked": null,
+        "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
+      "id": "smoothcomp:36782",
+      "source": "smoothcomp",
+      "source_id": "36782",
+      "organizer": "Smoothcomp",
+      "name": "Lions Cup 2026",
+      "url": "https://smoothcomp.com/en/event/36782",
+      "registration_url": "https://smoothcomp.com/en/event/36782",
+      "start_date": "2026-12-19",
+      "end_date": "2026-12-19",
+      "city": "Bergheim bei Salzburg",
+      "country": "Oostenrijk",
+      "country_code": "AT",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": "SZG",
+      "style": "gi",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 7,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_configured",
+        "destination_airport": "SZG",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2026-12-18",
+        "return_date": "2026-12-20",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {
+          "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+SZG+on+2026-12-18+returning+2026-12-20",
+          "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+SZG+on+2026-12-18+returning+2026-12-20"
         },
         "provider": null,
         "last_checked": null,
@@ -4593,10 +4671,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4666,10 +4744,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4739,10 +4817,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4812,10 +4890,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4882,10 +4960,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -4955,10 +5033,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5025,10 +5103,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 8,
+      "days_until_start": 7,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5095,10 +5173,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 9,
+      "days_until_start": 8,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5168,10 +5246,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 9,
+      "days_until_start": 8,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5238,10 +5316,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 9,
+      "days_until_start": 8,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5308,10 +5386,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 9,
+      "days_until_start": 8,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5381,10 +5459,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 9,
+      "days_until_start": 8,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5451,10 +5529,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 9,
+      "days_until_start": 8,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5521,10 +5599,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 9,
+      "days_until_start": 8,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5591,10 +5669,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 15,
+      "days_until_start": 14,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5661,10 +5739,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 16,
+      "days_until_start": 15,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5731,10 +5809,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 22,
+      "days_until_start": 21,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -5827,16 +5905,16 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 28,
-      "days_until_early_bird": 0,
-      "days_until_final_deadline": 19,
+      "days_until_start": 27,
+      "days_until_early_bird": -1,
+      "days_until_final_deadline": 18,
       "flags": {
-        "early_bird_closing_soon": true,
+        "early_bird_closing_soon": false,
         "registration_closing_soon": false,
-        "early_bird_expired": false,
+        "early_bird_expired": true,
         "registration_closed": false
       },
       "flight_lookup": {
@@ -5923,16 +6001,16 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 28,
-      "days_until_early_bird": 0,
-      "days_until_final_deadline": 19,
+      "days_until_start": 27,
+      "days_until_early_bird": -1,
+      "days_until_final_deadline": 18,
       "flags": {
-        "early_bird_closing_soon": true,
+        "early_bird_closing_soon": false,
         "registration_closing_soon": false,
-        "early_bird_expired": false,
+        "early_bird_expired": true,
         "registration_closed": false
       },
       "flight_lookup": {
@@ -5996,10 +6074,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 29,
+      "days_until_start": 28,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6066,10 +6144,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 29,
+      "days_until_start": 28,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6136,10 +6214,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 29,
+      "days_until_start": 28,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6206,10 +6284,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 29,
+      "days_until_start": 28,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6279,10 +6357,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 29,
+      "days_until_start": 28,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6352,10 +6430,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 30,
+      "days_until_start": 29,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6422,10 +6500,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 30,
+      "days_until_start": 29,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6496,10 +6574,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 30,
+      "days_until_start": 29,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -6603,12 +6681,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 30,
-      "days_until_early_bird": -28,
-      "days_until_final_deadline": 19,
+      "days_until_start": 29,
+      "days_until_early_bird": -29,
+      "days_until_final_deadline": 18,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -6713,12 +6791,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 30,
-      "days_until_early_bird": -28,
-      "days_until_final_deadline": 19,
+      "days_until_start": 29,
+      "days_until_early_bird": -29,
+      "days_until_final_deadline": 18,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -6806,12 +6884,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 33,
-      "days_until_early_bird": -68,
-      "days_until_final_deadline": 23,
+      "days_until_start": 32,
+      "days_until_early_bird": -69,
+      "days_until_final_deadline": 22,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -6902,12 +6980,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 28,
+      "days_until_start": 35,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 27,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -6998,12 +7076,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 28,
+      "days_until_start": 35,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 27,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -7071,10 +7149,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
+      "days_until_start": 35,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7141,10 +7219,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
+      "days_until_start": 35,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7168,6 +7246,79 @@
         "provider": null,
         "last_checked": null,
         "note": "Bereikbaar met auto/trein"
+      }
+    },
+    {
+      "id": "smoothcomp:37173",
+      "source": "smoothcomp",
+      "source_id": "37173",
+      "organizer": "Smoothcomp",
+      "name": "Kingsofuntenrum",
+      "url": "https://smoothcomp.com/en/event/37173",
+      "registration_url": "https://smoothcomp.com/en/event/37173",
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-16",
+      "city": "Lübeck",
+      "country": "Duitsland",
+      "country_code": "DE",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": "HAM",
+      "style": "nogi",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 35,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_configured",
+        "destination_airport": "HAM",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-01-15",
+        "return_date": "2027-01-17",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {
+          "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+HAM+on+2027-01-15+returning+2027-01-17",
+          "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+HAM+on+2027-01-15+returning+2027-01-17"
+        },
+        "provider": null,
+        "last_checked": null,
+        "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
       }
     },
     {
@@ -7211,10 +7362,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
+      "days_until_start": 35,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7284,10 +7435,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
+      "days_until_start": 35,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7357,10 +7508,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
+      "days_until_start": 35,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7453,12 +7604,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 28,
+      "days_until_start": 35,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 27,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -7546,12 +7697,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 28,
+      "days_until_start": 35,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 27,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -7616,10 +7767,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
+      "days_until_start": 35,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7689,10 +7840,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 36,
+      "days_until_start": 35,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7759,10 +7910,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 37,
+      "days_until_start": 36,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7845,12 +7996,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 37,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 28,
+      "days_until_start": 36,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 27,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -7919,10 +8070,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 37,
+      "days_until_start": 36,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -7992,10 +8143,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 37,
+      "days_until_start": 36,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -8062,10 +8213,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 37,
+      "days_until_start": 36,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -8145,12 +8296,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 37,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 28,
+      "days_until_start": 36,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 27,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -8215,10 +8366,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 43,
+      "days_until_start": 42,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -8285,10 +8436,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 43,
+      "days_until_start": 42,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -8378,12 +8529,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 43,
-      "days_until_early_bird": 14,
-      "days_until_final_deadline": 35,
+      "days_until_start": 42,
+      "days_until_early_bird": 13,
+      "days_until_final_deadline": 34,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -8471,12 +8622,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 43,
-      "days_until_early_bird": 14,
-      "days_until_final_deadline": 35,
+      "days_until_start": 42,
+      "days_until_early_bird": 13,
+      "days_until_final_deadline": 34,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -8541,10 +8692,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 43,
+      "days_until_start": 42,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -8614,10 +8765,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 43,
+      "days_until_start": 42,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -8684,10 +8835,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 43,
+      "days_until_start": 42,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -8782,12 +8933,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 44,
-      "days_until_early_bird": 14,
-      "days_until_final_deadline": 35,
+      "days_until_start": 43,
+      "days_until_early_bird": 13,
+      "days_until_final_deadline": 34,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -8877,12 +9028,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 44,
-      "days_until_early_bird": 14,
-      "days_until_final_deadline": 35,
+      "days_until_start": 43,
+      "days_until_early_bird": 13,
+      "days_until_final_deadline": 34,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -8947,10 +9098,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 44,
+      "days_until_start": 43,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9017,10 +9168,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 44,
+      "days_until_start": 43,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9087,10 +9238,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9157,10 +9308,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9240,12 +9391,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
-      "days_until_early_bird": 21,
-      "days_until_final_deadline": 42,
+      "days_until_start": 49,
+      "days_until_early_bird": 20,
+      "days_until_final_deadline": 41,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -9310,10 +9461,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9380,10 +9531,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9453,10 +9604,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9526,10 +9677,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9622,12 +9773,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
-      "days_until_early_bird": 21,
-      "days_until_final_deadline": 42,
+      "days_until_start": 49,
+      "days_until_early_bird": 20,
+      "days_until_final_deadline": 41,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -9718,12 +9869,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
-      "days_until_early_bird": 21,
-      "days_until_final_deadline": 42,
+      "days_until_start": 49,
+      "days_until_early_bird": 20,
+      "days_until_final_deadline": 41,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -9791,10 +9942,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9861,10 +10012,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -9934,10 +10085,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10007,10 +10158,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10081,10 +10232,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10107,6 +10258,79 @@
         "search_links": {
           "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+BTS+on+2027-01-29+returning+2027-01-31",
           "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+BTS+on+2027-01-29+returning+2027-01-31"
+        },
+        "provider": null,
+        "last_checked": null,
+        "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
+      "id": "smoothcomp:37183",
+      "source": "smoothcomp",
+      "source_id": "37183",
+      "organizer": "Smoothcomp",
+      "name": "TMIYC - TAP ME IF YOU CAN SUBMISSION ONLY (GI & NOGI)",
+      "url": "https://smoothcomp.com/en/event/37183",
+      "registration_url": "https://smoothcomp.com/en/event/37183",
+      "start_date": "2027-01-30",
+      "end_date": "2027-01-30",
+      "city": "Hannover",
+      "country": "Duitsland",
+      "country_code": "DE",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": "HAJ",
+      "style": "both",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 49,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_configured",
+        "destination_airport": "HAJ",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-01-29",
+        "return_date": "2027-01-31",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {
+          "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+HAJ+on+2027-01-29+returning+2027-01-31",
+          "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+HAJ+on+2027-01-29+returning+2027-01-31"
         },
         "provider": null,
         "last_checked": null,
@@ -10155,10 +10379,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 50,
+      "days_until_start": 49,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10228,10 +10452,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
+      "days_until_start": 50,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10298,10 +10522,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
+      "days_until_start": 50,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10372,10 +10596,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
+      "days_until_start": 50,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10442,10 +10666,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
+      "days_until_start": 50,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10512,10 +10736,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
+      "days_until_start": 50,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10601,12 +10825,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
-      "days_until_early_bird": -7,
-      "days_until_final_deadline": 42,
+      "days_until_start": 50,
+      "days_until_early_bird": -8,
+      "days_until_final_deadline": 41,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -10696,12 +10920,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
-      "days_until_early_bird": 21,
-      "days_until_final_deadline": 42,
+      "days_until_start": 50,
+      "days_until_early_bird": 20,
+      "days_until_final_deadline": 41,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -10794,12 +11018,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
-      "days_until_early_bird": 21,
-      "days_until_final_deadline": 42,
+      "days_until_start": 50,
+      "days_until_early_bird": 20,
+      "days_until_final_deadline": 41,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -10867,10 +11091,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
+      "days_until_start": 50,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -10937,10 +11161,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 51,
+      "days_until_start": 50,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11010,10 +11234,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11080,10 +11304,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11150,10 +11374,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11220,10 +11444,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11290,10 +11514,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11363,10 +11587,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11433,10 +11657,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11526,12 +11750,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
-      "days_until_early_bird": 28,
-      "days_until_final_deadline": 49,
+      "days_until_start": 56,
+      "days_until_early_bird": 27,
+      "days_until_final_deadline": 48,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -11619,12 +11843,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
-      "days_until_early_bird": 28,
-      "days_until_final_deadline": 49,
+      "days_until_start": 56,
+      "days_until_early_bird": 27,
+      "days_until_final_deadline": 48,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -11689,10 +11913,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11759,10 +11983,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11829,10 +12053,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11900,10 +12124,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -11970,10 +12194,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12043,10 +12267,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12116,10 +12340,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 57,
+      "days_until_start": 56,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12186,10 +12410,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 58,
+      "days_until_start": 57,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12259,10 +12483,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 58,
+      "days_until_start": 57,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12329,10 +12553,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 58,
+      "days_until_start": 57,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12399,10 +12623,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 58,
+      "days_until_start": 57,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12472,10 +12696,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 58,
+      "days_until_start": 57,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12542,10 +12766,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 58,
+      "days_until_start": 57,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12635,12 +12859,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
-      "days_until_early_bird": 35,
-      "days_until_final_deadline": 56,
+      "days_until_start": 63,
+      "days_until_early_bird": 34,
+      "days_until_final_deadline": 55,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -12728,12 +12952,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
-      "days_until_early_bird": 35,
-      "days_until_final_deadline": 56,
+      "days_until_start": 63,
+      "days_until_early_bird": 34,
+      "days_until_final_deadline": 55,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -12798,10 +13022,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12868,10 +13092,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -12938,10 +13162,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13008,10 +13232,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13078,10 +13302,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13151,10 +13375,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13258,12 +13482,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
-      "days_until_early_bird": -14,
-      "days_until_final_deadline": 56,
+      "days_until_start": 63,
+      "days_until_early_bird": -15,
+      "days_until_final_deadline": 55,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -13368,12 +13592,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
-      "days_until_early_bird": -14,
-      "days_until_final_deadline": 56,
+      "days_until_start": 63,
+      "days_until_early_bird": -15,
+      "days_until_final_deadline": 55,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -13441,10 +13665,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13514,10 +13738,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13587,10 +13811,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13657,10 +13881,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 64,
+      "days_until_start": 63,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13727,10 +13951,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 65,
+      "days_until_start": 64,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13797,10 +14021,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 65,
+      "days_until_start": 64,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -13880,12 +14104,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 65,
-      "days_until_early_bird": 35,
-      "days_until_final_deadline": 56,
+      "days_until_start": 64,
+      "days_until_early_bird": 34,
+      "days_until_final_deadline": 55,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -13950,10 +14174,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 65,
+      "days_until_start": 64,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14043,12 +14267,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 70,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 61,
+      "days_until_start": 69,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 60,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -14113,10 +14337,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14209,12 +14433,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 63,
+      "days_until_start": 70,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 62,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -14302,12 +14526,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 63,
+      "days_until_start": 70,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 62,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -14372,10 +14596,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14442,10 +14666,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14535,12 +14759,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 63,
+      "days_until_start": 70,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 62,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -14628,12 +14852,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 63,
+      "days_until_start": 70,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 62,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -14698,10 +14922,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14771,10 +14995,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14844,10 +15068,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14917,10 +15141,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -14990,10 +15214,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15063,10 +15287,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15133,10 +15357,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15229,12 +15453,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 61,
+      "days_until_start": 70,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 60,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -15299,10 +15523,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 71,
+      "days_until_start": 70,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15369,10 +15593,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15467,12 +15691,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 63,
+      "days_until_start": 71,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 62,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -15562,12 +15786,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 63,
+      "days_until_start": 71,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 62,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -15645,12 +15869,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
-      "days_until_early_bird": 42,
-      "days_until_final_deadline": 63,
+      "days_until_start": 71,
+      "days_until_early_bird": 41,
+      "days_until_final_deadline": 62,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -15715,10 +15939,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15785,10 +16009,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15855,10 +16079,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15925,10 +16149,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -15998,10 +16222,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16072,10 +16296,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16146,10 +16370,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
+      "days_until_start": 71,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16256,12 +16480,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
-      "days_until_early_bird": 14,
-      "days_until_final_deadline": 61,
+      "days_until_start": 71,
+      "days_until_early_bird": 13,
+      "days_until_final_deadline": 60,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -16363,12 +16587,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 72,
-      "days_until_early_bird": 14,
-      "days_until_final_deadline": 61,
+      "days_until_start": 71,
+      "days_until_early_bird": 13,
+      "days_until_final_deadline": 60,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -16453,12 +16677,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 76,
-      "days_until_early_bird": 5,
-      "days_until_final_deadline": 68,
+      "days_until_start": 75,
+      "days_until_early_bird": 4,
+      "days_until_final_deadline": 67,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -16526,10 +16750,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 78,
+      "days_until_start": 77,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16596,10 +16820,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 78,
+      "days_until_start": 77,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16666,10 +16890,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 78,
+      "days_until_start": 77,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16736,10 +16960,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 78,
+      "days_until_start": 77,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16806,10 +17030,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 78,
+      "days_until_start": 77,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16876,10 +17100,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 78,
+      "days_until_start": 77,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -16960,12 +17184,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 78,
-      "days_until_early_bird": 49,
-      "days_until_final_deadline": 70,
+      "days_until_start": 77,
+      "days_until_early_bird": 48,
+      "days_until_final_deadline": 69,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -17030,10 +17254,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 79,
+      "days_until_start": 78,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17103,10 +17327,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 79,
+      "days_until_start": 78,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17176,10 +17400,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 79,
+      "days_until_start": 78,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17249,10 +17473,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 79,
+      "days_until_start": 78,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17332,12 +17556,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 79,
-      "days_until_early_bird": 49,
-      "days_until_final_deadline": 70,
+      "days_until_start": 78,
+      "days_until_early_bird": 48,
+      "days_until_final_deadline": 69,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -17402,10 +17626,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 79,
+      "days_until_start": 78,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17475,10 +17699,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 79,
+      "days_until_start": 78,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17545,10 +17769,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 85,
+      "days_until_start": 84,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17615,10 +17839,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 85,
+      "days_until_start": 84,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -17711,12 +17935,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 85,
-      "days_until_early_bird": 56,
-      "days_until_final_deadline": 77,
+      "days_until_start": 84,
+      "days_until_early_bird": 55,
+      "days_until_final_deadline": 76,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -17804,12 +18028,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 85,
-      "days_until_early_bird": 56,
-      "days_until_final_deadline": 77,
+      "days_until_start": 84,
+      "days_until_early_bird": 55,
+      "days_until_final_deadline": 76,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -17911,12 +18135,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 85,
-      "days_until_early_bird": -7,
-      "days_until_final_deadline": 77,
+      "days_until_start": 84,
+      "days_until_early_bird": -8,
+      "days_until_final_deadline": 76,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -18021,12 +18245,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 85,
-      "days_until_early_bird": -7,
-      "days_until_final_deadline": 77,
+      "days_until_start": 84,
+      "days_until_early_bird": -8,
+      "days_until_final_deadline": 76,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -18094,10 +18318,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 85,
+      "days_until_start": 84,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18164,10 +18388,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 86,
+      "days_until_start": 85,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18234,10 +18458,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 86,
+      "days_until_start": 85,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18304,10 +18528,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 86,
+      "days_until_start": 85,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18390,12 +18614,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 86,
-      "days_until_early_bird": 56,
-      "days_until_final_deadline": 77,
+      "days_until_start": 85,
+      "days_until_early_bird": 55,
+      "days_until_final_deadline": 76,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -18460,10 +18684,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18533,10 +18757,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18606,10 +18830,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18676,10 +18900,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18746,10 +18970,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -18856,12 +19080,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
-      "days_until_early_bird": -21,
-      "days_until_final_deadline": 84,
+      "days_until_start": 91,
+      "days_until_early_bird": -22,
+      "days_until_final_deadline": 83,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -18966,12 +19190,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
-      "days_until_early_bird": -21,
-      "days_until_final_deadline": 84,
+      "days_until_start": 91,
+      "days_until_early_bird": -22,
+      "days_until_final_deadline": 83,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -19039,10 +19263,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19112,10 +19336,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19182,10 +19406,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19252,10 +19476,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 92,
+      "days_until_start": 91,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19322,10 +19546,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 93,
+      "days_until_start": 92,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19395,10 +19619,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 93,
+      "days_until_start": 92,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19465,10 +19689,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 93,
+      "days_until_start": 92,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19538,10 +19762,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 93,
+      "days_until_start": 92,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19608,10 +19832,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 93,
+      "days_until_start": 92,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19638,6 +19862,76 @@
         "provider": null,
         "last_checked": null,
         "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
+      "id": "smoothcomp:36281",
+      "source": "smoothcomp",
+      "source_id": "36281",
+      "organizer": "Smoothcomp",
+      "name": "The Future League X RFS - Takedown Tournament",
+      "url": "https://smoothcomp.com/en/event/36281",
+      "registration_url": "https://smoothcomp.com/en/event/36281",
+      "start_date": "2027-03-14",
+      "end_date": "2027-03-14",
+      "city": "Eindhoven",
+      "country": "Nederland",
+      "country_code": "NL",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": "EIN",
+      "style": "nogi",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 92,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_needed",
+        "destination_airport": "EIN",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-03-13",
+        "return_date": "2027-03-15",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {},
+        "provider": null,
+        "last_checked": null,
+        "note": "Bereikbaar met auto/trein"
       }
     },
     {
@@ -19700,16 +19994,16 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 95,
-      "days_until_early_bird": 0,
-      "days_until_final_deadline": 86,
+      "days_until_start": 94,
+      "days_until_early_bird": -1,
+      "days_until_final_deadline": 85,
       "flags": {
-        "early_bird_closing_soon": true,
+        "early_bird_closing_soon": false,
         "registration_closing_soon": false,
-        "early_bird_expired": false,
+        "early_bird_expired": true,
         "registration_closed": false
       },
       "flight_lookup": {
@@ -19773,10 +20067,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 98,
+      "days_until_start": 97,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19843,10 +20137,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19914,10 +20208,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -19984,10 +20278,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20054,10 +20348,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20124,10 +20418,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20194,10 +20488,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20264,10 +20558,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20337,10 +20631,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20410,10 +20704,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 99,
+      "days_until_start": 98,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20480,10 +20774,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 100,
+      "days_until_start": 99,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20553,10 +20847,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 100,
+      "days_until_start": 99,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20623,10 +20917,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 100,
+      "days_until_start": 99,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20696,10 +20990,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 100,
+      "days_until_start": 99,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20766,10 +21060,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 100,
+      "days_until_start": 99,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20836,10 +21130,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20909,10 +21203,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -20980,10 +21274,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21050,10 +21344,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21120,10 +21414,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21190,10 +21484,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21260,10 +21554,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21330,10 +21624,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 106,
+      "days_until_start": 105,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21403,10 +21697,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 107,
+      "days_until_start": 106,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21476,10 +21770,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
+      "days_until_start": 112,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21546,10 +21840,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
+      "days_until_start": 112,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21616,10 +21910,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
+      "days_until_start": 112,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21686,10 +21980,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
+      "days_until_start": 112,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -21779,12 +22073,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
-      "days_until_early_bird": 84,
-      "days_until_final_deadline": 105,
+      "days_until_start": 112,
+      "days_until_early_bird": 83,
+      "days_until_final_deadline": 104,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -21872,12 +22166,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
-      "days_until_early_bird": 84,
-      "days_until_final_deadline": 105,
+      "days_until_start": 112,
+      "days_until_early_bird": 83,
+      "days_until_final_deadline": 104,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -21965,12 +22259,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
-      "days_until_early_bird": 84,
-      "days_until_final_deadline": 105,
+      "days_until_start": 112,
+      "days_until_early_bird": 83,
+      "days_until_final_deadline": 104,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -22061,12 +22355,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
-      "days_until_early_bird": 84,
-      "days_until_final_deadline": 105,
+      "days_until_start": 112,
+      "days_until_early_bird": 83,
+      "days_until_final_deadline": 104,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -22134,10 +22428,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 113,
+      "days_until_start": 112,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22207,10 +22501,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 114,
+      "days_until_start": 113,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22293,12 +22587,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 114,
-      "days_until_early_bird": 84,
-      "days_until_final_deadline": 105,
+      "days_until_start": 113,
+      "days_until_early_bird": 83,
+      "days_until_final_deadline": 104,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -22376,12 +22670,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 114,
-      "days_until_early_bird": 84,
-      "days_until_final_deadline": 105,
+      "days_until_start": 113,
+      "days_until_early_bird": 83,
+      "days_until_final_deadline": 104,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -22449,10 +22743,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 114,
+      "days_until_start": 113,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22519,10 +22813,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 120,
+      "days_until_start": 119,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22589,10 +22883,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 120,
+      "days_until_start": 119,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22659,10 +22953,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 120,
+      "days_until_start": 119,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22729,10 +23023,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 120,
+      "days_until_start": 119,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22799,10 +23093,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 120,
+      "days_until_start": 119,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22872,10 +23166,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 120,
+      "days_until_start": 119,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -22945,10 +23239,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 121,
+      "days_until_start": 120,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23015,10 +23309,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 121,
+      "days_until_start": 120,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23085,10 +23379,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 121,
+      "days_until_start": 120,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23155,10 +23449,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 121,
+      "days_until_start": 120,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23228,10 +23522,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 121,
+      "days_until_start": 120,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23298,10 +23592,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 127,
+      "days_until_start": 126,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23368,10 +23662,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 127,
+      "days_until_start": 126,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23438,10 +23732,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 127,
+      "days_until_start": 126,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23508,10 +23802,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 127,
+      "days_until_start": 126,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23578,10 +23872,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 127,
+      "days_until_start": 126,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23648,10 +23942,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 127,
+      "days_until_start": 126,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23718,10 +24012,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 128,
+      "days_until_start": 127,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23791,10 +24085,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 128,
+      "days_until_start": 127,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23861,10 +24155,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 128,
+      "days_until_start": 127,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -23934,10 +24228,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 128,
+      "days_until_start": 127,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24027,12 +24321,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 132,
-      "days_until_early_bird": 5,
-      "days_until_final_deadline": 124,
+      "days_until_start": 131,
+      "days_until_early_bird": 4,
+      "days_until_final_deadline": 123,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -24100,10 +24394,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24170,10 +24464,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24240,10 +24534,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24310,10 +24604,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24380,10 +24674,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24451,10 +24745,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24521,10 +24815,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24594,10 +24888,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24664,10 +24958,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24734,10 +25028,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24808,10 +25102,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 134,
+      "days_until_start": 133,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24881,10 +25175,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 135,
+      "days_until_start": 134,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -24951,10 +25245,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 135,
+      "days_until_start": 134,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25024,10 +25318,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 135,
+      "days_until_start": 134,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25094,10 +25388,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 141,
+      "days_until_start": 140,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25164,10 +25458,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 142,
+      "days_until_start": 141,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25237,10 +25531,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 148,
+      "days_until_start": 147,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25307,10 +25601,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 148,
+      "days_until_start": 147,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25380,10 +25674,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 148,
+      "days_until_start": 147,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25450,10 +25744,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 148,
+      "days_until_start": 147,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25557,12 +25851,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 148,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 140,
+      "days_until_start": 147,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 139,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -25667,12 +25961,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 148,
-      "days_until_early_bird": 7,
-      "days_until_final_deadline": 140,
+      "days_until_start": 147,
+      "days_until_early_bird": 6,
+      "days_until_final_deadline": 139,
       "flags": {
         "early_bird_closing_soon": true,
         "registration_closing_soon": false,
@@ -25740,10 +26034,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 149,
+      "days_until_start": 148,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25810,10 +26104,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 149,
+      "days_until_start": 148,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25883,10 +26177,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 149,
+      "days_until_start": 148,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -25956,10 +26250,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 155,
+      "days_until_start": 154,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26029,10 +26323,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 155,
+      "days_until_start": 154,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26099,10 +26393,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 155,
+      "days_until_start": 154,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26172,10 +26466,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 155,
+      "days_until_start": 154,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26268,12 +26562,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 155,
-      "days_until_early_bird": 126,
-      "days_until_final_deadline": 147,
+      "days_until_start": 154,
+      "days_until_early_bird": 125,
+      "days_until_final_deadline": 146,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -26364,12 +26658,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 155,
-      "days_until_early_bird": 126,
-      "days_until_final_deadline": 147,
+      "days_until_start": 154,
+      "days_until_early_bird": 125,
+      "days_until_final_deadline": 146,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -26438,10 +26732,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 155,
+      "days_until_start": 154,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26508,10 +26802,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 156,
+      "days_until_start": 155,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26594,12 +26888,12 @@
         "status": "open"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 156,
-      "days_until_early_bird": 126,
-      "days_until_final_deadline": 147,
+      "days_until_start": 155,
+      "days_until_early_bird": 125,
+      "days_until_final_deadline": 146,
       "flags": {
         "early_bird_closing_soon": false,
         "registration_closing_soon": false,
@@ -26667,10 +26961,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 156,
+      "days_until_start": 155,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26737,10 +27031,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 162,
+      "days_until_start": 161,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26807,10 +27101,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 162,
+      "days_until_start": 161,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26880,10 +27174,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 163,
+      "days_until_start": 162,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -26953,10 +27247,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 169,
+      "days_until_start": 168,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27026,10 +27320,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 169,
+      "days_until_start": 168,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27096,10 +27390,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 170,
+      "days_until_start": 169,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27169,10 +27463,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 170,
+      "days_until_start": 169,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27239,10 +27533,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 176,
+      "days_until_start": 175,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27312,10 +27606,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 176,
+      "days_until_start": 175,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27385,10 +27679,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 176,
+      "days_until_start": 175,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27455,10 +27749,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 176,
+      "days_until_start": 175,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27525,10 +27819,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 177,
+      "days_until_start": 176,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27595,10 +27889,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 183,
+      "days_until_start": 182,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27665,10 +27959,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 184,
+      "days_until_start": 183,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27738,10 +28032,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 184,
+      "days_until_start": 183,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27808,10 +28102,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 184,
+      "days_until_start": 183,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27882,10 +28176,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 184,
+      "days_until_start": 183,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -27952,10 +28246,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 191,
+      "days_until_start": 190,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28022,10 +28316,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 197,
+      "days_until_start": 196,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28092,10 +28386,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 198,
+      "days_until_start": 197,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28165,10 +28459,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 198,
+      "days_until_start": 197,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28238,10 +28532,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 198,
+      "days_until_start": 197,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28308,10 +28602,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 198,
+      "days_until_start": 197,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28378,10 +28672,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 204,
+      "days_until_start": 203,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28448,10 +28742,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 204,
+      "days_until_start": 203,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28522,10 +28816,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 204,
+      "days_until_start": 203,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28592,10 +28886,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 205,
+      "days_until_start": 204,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28629,7 +28923,7 @@
       "source": "smoothcomp",
       "source_id": "36014",
       "organizer": "Smoothcomp",
-      "name": "All Stars BJJ Lisboa",
+      "name": "All Stars BJJ LISBOA",
       "url": "https://smoothcomp.com/en/event/36014",
       "registration_url": "https://smoothcomp.com/en/event/36014",
       "start_date": "2027-07-04",
@@ -28665,10 +28959,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 205,
+      "days_until_start": 204,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28738,10 +29032,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 211,
+      "days_until_start": 210,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28811,10 +29105,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 219,
+      "days_until_start": 218,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28884,10 +29178,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 219,
+      "days_until_start": 218,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -28954,10 +29248,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 226,
+      "days_until_start": 225,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29027,10 +29321,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 232,
+      "days_until_start": 231,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29097,10 +29391,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 233,
+      "days_until_start": 232,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29167,10 +29461,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 239,
+      "days_until_start": 238,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29240,10 +29534,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 239,
+      "days_until_start": 238,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29310,10 +29604,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 246,
+      "days_until_start": 245,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29384,10 +29678,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 254,
+      "days_until_start": 253,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29457,10 +29751,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 260,
+      "days_until_start": 259,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29527,10 +29821,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 260,
+      "days_until_start": 259,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29597,10 +29891,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 261,
+      "days_until_start": 260,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29667,10 +29961,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 267,
+      "days_until_start": 266,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29740,10 +30034,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 267,
+      "days_until_start": 266,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29813,10 +30107,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 268,
+      "days_until_start": 267,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29886,10 +30180,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 274,
+      "days_until_start": 273,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -29959,10 +30253,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 274,
+      "days_until_start": 273,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30029,10 +30323,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 274,
+      "days_until_start": 273,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30102,10 +30396,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 275,
+      "days_until_start": 274,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30175,10 +30469,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 275,
+      "days_until_start": 274,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30245,10 +30539,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 281,
+      "days_until_start": 280,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30315,10 +30609,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 281,
+      "days_until_start": 280,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30385,10 +30679,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 281,
+      "days_until_start": 280,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30455,10 +30749,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 281,
+      "days_until_start": 280,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30528,10 +30822,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 282,
+      "days_until_start": 281,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30598,10 +30892,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 282,
+      "days_until_start": 281,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30669,10 +30963,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 282,
+      "days_until_start": 281,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30742,10 +31036,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 288,
+      "days_until_start": 287,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30815,10 +31109,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 288,
+      "days_until_start": 287,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30888,10 +31182,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 289,
+      "days_until_start": 288,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -30958,10 +31252,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 295,
+      "days_until_start": 294,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31028,10 +31322,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 295,
+      "days_until_start": 294,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31098,10 +31392,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 296,
+      "days_until_start": 295,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31171,10 +31465,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 296,
+      "days_until_start": 295,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31241,10 +31535,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 302,
+      "days_until_start": 301,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31314,10 +31608,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 302,
+      "days_until_start": 301,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31387,10 +31681,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 302,
+      "days_until_start": 301,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31457,10 +31751,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 302,
+      "days_until_start": 301,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31530,10 +31824,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 303,
+      "days_until_start": 302,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31603,10 +31897,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 309,
+      "days_until_start": 308,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31673,10 +31967,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 309,
+      "days_until_start": 308,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31746,10 +32040,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 309,
+      "days_until_start": 308,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31820,10 +32114,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 309,
+      "days_until_start": 308,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31893,10 +32187,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 310,
+      "days_until_start": 309,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -31963,10 +32257,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 310,
+      "days_until_start": 309,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32036,10 +32330,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 316,
+      "days_until_start": 315,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32106,10 +32400,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 317,
+      "days_until_start": 316,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32179,10 +32473,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 317,
+      "days_until_start": 316,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32249,10 +32543,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 323,
+      "days_until_start": 322,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32319,10 +32613,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 324,
+      "days_until_start": 323,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32392,10 +32686,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 330,
+      "days_until_start": 329,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32462,10 +32756,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 330,
+      "days_until_start": 329,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32535,10 +32829,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 331,
+      "days_until_start": 330,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32608,10 +32902,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 337,
+      "days_until_start": 336,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32678,10 +32972,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 337,
+      "days_until_start": 336,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32748,10 +33042,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 337,
+      "days_until_start": 336,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32818,10 +33112,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 337,
+      "days_until_start": 336,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32892,10 +33186,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 337,
+      "days_until_start": 336,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -32965,10 +33259,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 338,
+      "days_until_start": 337,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33038,10 +33332,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 344,
+      "days_until_start": 343,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33111,10 +33405,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 344,
+      "days_until_start": 343,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33184,10 +33478,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 351,
+      "days_until_start": 350,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33254,10 +33548,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 351,
+      "days_until_start": 350,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33327,10 +33621,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 352,
+      "days_until_start": 351,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33397,10 +33691,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 358,
+      "days_until_start": 357,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33427,6 +33721,76 @@
         "provider": null,
         "last_checked": null,
         "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
+      "id": "smoothcomp:37180",
+      "source": "smoothcomp",
+      "source_id": "37180",
+      "organizer": "Smoothcomp",
+      "name": "PORTUGAL JIU JITSU CHALLENGE",
+      "url": "https://smoothcomp.com/en/event/37180",
+      "registration_url": "https://smoothcomp.com/en/event/37180",
+      "start_date": "2027-12-04",
+      "end_date": "2027-12-04",
+      "city": "Oeiras",
+      "country": "Portugal",
+      "country_code": "PT",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": null,
+      "style": "both",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 357,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "no_airport",
+        "destination_airport": null,
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-12-03",
+        "return_date": "2027-12-05",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {},
+        "provider": null,
+        "last_checked": null,
+        "note": "Luchthaven onbekend – voeg de stad toe aan CITY_AIRPORTS in config.py"
       }
     },
     {
@@ -33470,10 +33834,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 358,
+      "days_until_start": 357,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33543,10 +33907,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 359,
+      "days_until_start": 358,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33616,10 +33980,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 359,
+      "days_until_start": 358,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33690,10 +34054,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 359,
+      "days_until_start": 358,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33763,10 +34127,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 365,
+      "days_until_start": 364,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33836,10 +34200,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 365,
+      "days_until_start": 364,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
@@ -33906,10 +34270,10 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-11",
-      "last_seen": "2026-12-11",
+      "last_seen": "2026-12-12",
       "is_new": false,
       "seeded": true,
-      "days_until_start": 366,
+      "days_until_start": 365,
       "days_until_early_bird": null,
       "days_until_final_deadline": null,
       "flags": {
