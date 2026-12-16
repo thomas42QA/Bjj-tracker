@@ -1,9 +1,9 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-16T01:19:13+00:00",
+    "generated_at": "2026-12-16T16:03:48+00:00",
     "generated_for_date": "2026-12-16",
-    "count": 420,
+    "count": 422,
     "settings": {
       "new_days": 7,
       "early_bird_warning_days": 7,
@@ -16,27 +16,27 @@
     "sources": {
       "smoothcomp": {
         "status": "ok",
-        "count": 353,
+        "count": 355,
         "error": null,
-        "duration_s": 1.8,
-        "checked_at": "2026-12-16T01:19:13+00:00",
-        "last_success": "2026-12-16T01:19:13+00:00"
+        "duration_s": 2.5,
+        "checked_at": "2026-12-16T16:03:48+00:00",
+        "last_success": "2026-12-16T16:03:48+00:00"
       },
       "ibjjf": {
         "status": "ok",
         "count": 62,
         "error": null,
-        "duration_s": 71.9,
-        "checked_at": "2026-12-16T01:19:13+00:00",
-        "last_success": "2026-12-16T01:19:13+00:00"
+        "duration_s": 96.7,
+        "checked_at": "2026-12-16T16:03:48+00:00",
+        "last_success": "2026-12-16T16:03:48+00:00"
       },
       "manual": {
         "status": "ok",
         "count": 0,
         "error": null,
         "duration_s": 0.0,
-        "checked_at": "2026-12-16T01:19:13+00:00",
-        "last_success": "2026-12-16T01:19:13+00:00"
+        "checked_at": "2026-12-16T16:03:48+00:00",
+        "last_success": "2026-12-16T16:03:48+00:00"
       }
     },
     "first_seen_index": {
@@ -506,7 +506,9 @@
       "smoothcomp:37229": "2026-12-16",
       "smoothcomp:37009": "2026-12-16",
       "smoothcomp:37254": "2026-12-16",
-      "smoothcomp:37255": "2026-12-16"
+      "smoothcomp:37255": "2026-12-16",
+      "smoothcomp:37285": "2026-12-16",
+      "smoothcomp:36501": "2026-12-16"
     }
   },
   "tournaments": [
@@ -5325,6 +5327,79 @@
       }
     },
     {
+      "id": "smoothcomp:37285",
+      "source": "smoothcomp",
+      "source_id": "37285",
+      "organizer": "Smoothcomp",
+      "name": "ISFA MMA & Shootboxing Winter Open 2027",
+      "url": "https://smoothcomp.com/en/event/37285",
+      "registration_url": "https://smoothcomp.com/en/event/37285",
+      "start_date": "2027-01-23",
+      "end_date": "2027-01-23",
+      "city": "Sofia",
+      "country": "Bulgarije",
+      "country_code": "BG",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": "SOF",
+      "style": "gi",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 38,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_configured",
+        "destination_airport": "SOF",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-01-22",
+        "return_date": "2027-01-24",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {
+          "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+SOF+on+2027-01-22+returning+2027-01-24",
+          "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+SOF+on+2027-01-22+returning+2027-01-24"
+        },
+        "provider": null,
+        "last_checked": null,
+        "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
       "id": "smoothcomp:34124",
       "source": "smoothcomp",
       "source_id": "34124",
@@ -5399,7 +5474,7 @@
       "source": "smoothcomp",
       "source_id": "37151",
       "organizer": "SJJIF",
-      "name": "SJJIFBF Gi & No-Gi Bulgarian Winter Open",
+      "name": "SJJIFBF Gi & No-Gi Sofia Winter Open 2027",
       "url": "https://sjjif.smoothcomp.com/en/event/37151",
       "registration_url": "https://sjjif.smoothcomp.com/en/event/37151",
       "start_date": "2027-01-23",
@@ -19692,6 +19767,76 @@
         "provider": null,
         "last_checked": null,
         "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
+      "id": "smoothcomp:36501",
+      "source": "smoothcomp",
+      "source_id": "36501",
+      "organizer": "Smoothcomp",
+      "name": "OPEN ARCHENA BJJ",
+      "url": "https://smoothcomp.com/en/event/36501",
+      "registration_url": "https://smoothcomp.com/en/event/36501",
+      "start_date": "2027-04-03",
+      "end_date": "2027-04-03",
+      "city": "Archena",
+      "country": "Spanje",
+      "country_code": "ES",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": null,
+      "style": "gi",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 108,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "no_airport",
+        "destination_airport": null,
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-04-02",
+        "return_date": "2027-04-04",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {},
+        "provider": null,
+        "last_checked": null,
+        "note": "Luchthaven onbekend – voeg de stad toe aan CITY_AIRPORTS in config.py"
       }
     },
     {
