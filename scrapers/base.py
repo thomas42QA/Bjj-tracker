@@ -109,9 +109,11 @@ def _price_step() -> dict:
 
 EMPTY_TOURNAMENT: dict[str, Any] = {
     "id": None,                 # "<bron>:<bron-id>", uniek en stabiel
-    "source": None,             # smoothcomp | ibjjf | manual | ...
+    "source": None,             # waar de data vandaan komt: ibjjf | ajp | smoothcomp | manual
     "source_id": None,
-    "organizer": None,          # bv. "IBJJF", "AJP", "Grappling Industries"
+    "organization": None,       # wie het organiseert: IBJJF | AJP | ADCC | Overig (scrapers/organizations.py)
+    "event_type": None,         # bv. "International Open", "Grand Slam", "Open", "Nationals"
+    "organizer": None,          # federatie/club achter het event, bv. "BJJFNL", "AJP Tour"
     "name": None,
     "url": None,                # directe link naar de toernooipagina
     "registration_url": None,   # directe inschrijflink (indien bekend)

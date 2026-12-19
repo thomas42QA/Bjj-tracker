@@ -37,8 +37,9 @@ FIRST_SEEN_MEMORY_DAYS = 365
 # ---------------------------------------------------------------------------
 
 ENABLED_SOURCES = {
-    "smoothcomp": True,
     "ibjjf": True,
+    "ajp": True,
+    "smoothcomp": True,
     "manual": True,  # data/manual_tournaments.json (handmatig toegevoegde toernooien)
 }
 
@@ -66,6 +67,13 @@ SMOOTHCOMP_KEYWORDS = [
 
 # Events zonder herkend land toch tonen? (handig als het land-parsen faalt)
 KEEP_UNKNOWN_COUNTRY = True
+
+# ---------------------------------------------------------------------------
+# AJP (ajptour.com)
+# ---------------------------------------------------------------------------
+
+# None = alle landen (net als IBJJF). Bijvoorbeeld {"NL", "BE", "DE"} om te beperken.
+AJP_COUNTRIES = None
 
 # ---------------------------------------------------------------------------
 # IBJJF
@@ -176,6 +184,24 @@ WORLD_COUNTRIES = {
     "ZA": ("Zuid-Afrika", ["south africa"]),
     "MA": ("Marokko", ["morocco"]),
     "EG": ("Egypte", ["egypt"]),
+    "JO": ("Jordanië", ["jordan"]),
+    "KW": ("Koeweit", ["kuwait"]),
+    "OM": ("Oman", ["oman"]),
+    "KZ": ("Kazachstan", ["kazakhstan"]),
+    "UZ": ("Oezbekistan", ["uzbekistan"]),
+    "AO": ("Angola", ["angola"]),
+    "NA": ("Namibië", ["namibia"]),
+    "NG": ("Nigeria", ["nigeria"]),
+    "KE": ("Kenia", ["kenya"]),
+    "PA": ("Panama", ["panama"]),
+    "EC": ("Ecuador", ["ecuador"]),
+    "UY": ("Uruguay", ["uruguay"]),
+    "PY": ("Paraguay", ["paraguay"]),
+    "BO": ("Bolivia", ["bolivia"]),
+    "GT": ("Guatemala", ["guatemala"]),
+    "DO": ("Dominicaanse Republiek", ["dominican republic"]),
+    "VN": ("Vietnam", ["vietnam", "viet nam"]),
+    "MY": ("Maleisië", ["malaysia"]),
 }
 
 EUROPE_COUNTRY_CODES = set(EUROPE_COUNTRIES)
@@ -220,6 +246,10 @@ CITY_AIRPORTS = {
     "murcia": "RMU", "zaragoza": "ZAZ", "granada": "GRX", "córdoba": "SVQ", "vigo": "VGO",
     "a coruña": "LCG", "oviedo": "OVD", "gijón": "OVD", "santander": "SDR", "valladolid": "VLL",
     "braga": "OPO", "coimbra": "OPO", "almada": "LIS", "amadora": "LIS", "funchal": "FNC",
+    "morges": "GVA", "lausanne": "GVA", "espoo": "HEL", "vantaa": "HEL", "mölndal": "GOT",
+    "molndal": "GOT", "moindal": "GOT", "tbilisi": "TBS", "doha": "DOH", "kuwait city": "KWI",
+    "amman": "AMM", "luanda": "LAD", "riyadh": "RUH", "jeddah": "JED", "manama": "BAH",
+    "muscat": "MCT", "osaka": "KIX", "vaasa": "VAA", "ponte de lima": "OPO", "mykolaiv": "ODS",
     "limerick": "SNN", "galway": "SNN", "cluj-napoca": "CLJ", "timișoara": "TSR", "iași": "IAS",
     # Italië
     "rome": "FCO", "roma": "FCO", "milan": "MXP", "milano": "MXP", "naples": "NAP",

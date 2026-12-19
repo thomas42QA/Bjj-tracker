@@ -13,7 +13,7 @@ import logging
 import re
 from pathlib import Path
 
-from scrapers import base
+from scrapers import base, organizations
 
 log = logging.getLogger("radar.manual")
 
@@ -43,6 +43,9 @@ def scrape(session=None) -> list[dict]:
         fields = {k: v for k, v in item.items() if k not in ("name", "url", "source", "source_id", "id")}
         code, country = base.normalize_country(item.get("country_code") or item.get("country"))
         fields.setdefault("organizer", item.get("organizer") or "Handmatig")
+        org = item.get("organization") or organizations.classify(name, item.get("url"))
+        fields["organization"] = org
+        fields.setdefault("event_type", organizations.event_type(org, name))
         fields["country_code"], fields["country"] = code, country
         if not item.get("style"):
             fields["style"] = base.detect_style(name)

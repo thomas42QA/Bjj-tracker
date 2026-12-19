@@ -28,7 +28,7 @@ from pathlib import Path
 
 import config
 import flight_checker
-from scrapers import SCRAPERS, base
+from scrapers import SCRAPERS, base, organizations
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "tournaments.json"
@@ -106,6 +106,10 @@ def enrich_static(t: dict) -> dict:
     elif t["country_code"] and not t["country"]:
         t["country_code"], t["country"] = base.normalize_country(t["country_code"])
     t["region"] = t["region"] or base.region_for(t["country_code"])
+    if not t.get("organization"):  # oudere data van vóór het organization-veld
+        t["organization"] = organizations.IBJJF if t["source"] == "ibjjf" else organizations.classify(t["name"], t["url"])
+    if not t.get("event_type"):
+        t["event_type"] = organizations.event_type(t["organization"], t["name"])
     t["nearest_airport"] = t["nearest_airport"] or base.airport_for(t["city"])
     if t["style"] not in base.STYLE_VALUES:
         t["style"] = "unknown"
@@ -225,6 +229,7 @@ def build_output(previous: dict, tournaments: list[dict], statuses: dict[str, di
                 "home_airports": config.HOME_AIRPORTS,
             },
             "sources": sources,
+            "organizations": organizations.ORG_ORDER,
             "first_seen_index": previous.get("meta", {}).get("first_seen_index", {}),
         },
         "tournaments": tournaments,
@@ -241,6 +246,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="+", help="alleen deze bron(nen), bv. --only ibjjf")
     parser.add_argument("--dry-run", action="store_true", help="niet wegschrijven")
     parser.add_argument("--verbose", "-v", action="store_true")
+    parser.add_argument("--seed", action="store_true",
+                        help="nieuw gevonden toernooien NIET als NIEUW markeren (handig na het toevoegen van een bron of filter)")
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
@@ -251,6 +258,10 @@ def main(argv: list[str] | None = None) -> int:
     previous = load_existing()
     fresh, statuses = run_scrapers(args.only)
     tournaments = merge(previous, fresh, statuses, today)
+    if args.seed:
+        for t in tournaments:
+            if t["first_seen"] == today.isoformat():
+                t["seeded"] = True
     tournaments = [compute_derived(t, today) for t in tournaments]
     flight_checker.enrich_all(tournaments, today)
     output = build_output(previous, tournaments, statuses, today)

@@ -4,6 +4,8 @@
     "_uitleg": "Voorbeeld. Kopieer dit blok, haal 'example' weg en vul in. Alleen name en start_date zijn verplicht.",
     "name": "Voorbeeld Open Amsterdam (Gi & No-Gi)",
     "url": "https://example.com/inschrijven",
+    "organization": "Overig",
+    "_organization_opties": "IBJJF | AJP | ADCC | Overig (leeg laten = automatisch herkennen)",
     "organizer": "Lokale club",
     "start_date": "2027-03-14",
     "end_date": "2027-03-14",

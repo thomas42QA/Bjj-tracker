@@ -6,7 +6,8 @@ gratis gehost op GitHub Pages.
 
 - 🆕 **NIEUW**-label voor toernooien die in de afgelopen 7 dagen voor het eerst zijn gezien
 - ⏰ **Early bird loopt bijna af** en 🚨 **Inschrijving sluit bijna**, met aantal dagen
-- Filters op bron, land, Gi/No-Gi, status (+ alleen Europa)
+- Organisaties **IBJJF**, **AJP**, **ADCC** en **Overig** (lokale opens), elk met eigen badge
+- Filters op organisatie, land, periode, Gi/No-Gi en status (+ alleen Europa, kids verbergen)
 - 🔗 Per toernooi knoppen **Bekijk pagina** en **Inschrijven** (IBJJF: directe inschrijflink)
 - ✈️ Gereserveerde plek voor vluchtprijzen (nu: handmatige zoeklinks vanaf AMS/EIN)
 
@@ -20,10 +21,13 @@ bjj-tracker/
 ├── scrapers/
 │   ├── __init__.py                # register van alle bronnen (hier voeg je een nieuwe toe)
 │   ├── base.py                    # gedeelde helpers: HTTP, datums, prijzen, landen, Gi/No-Gi, deadlines
-│   ├── smoothcomp.py              # Smoothcomp (NL + Europa)
-│   ├── ibjjf.py                   # IBJJF-kalender (wereldwijd, met label Europa/major)
+│   ├── organizations.py           # IBJJF / AJP / ADCC / Overig herkennen + eventtypes
+│   ├── smoothcomp_platform.py     # gedeelde parser voor sites op Smoothcomp-software
+│   ├── ibjjf.py                   # IBJJF   – ibjjf.com (API + detailpagina's), wereldwijd
+│   ├── ajp.py                     # AJP     – ajptour.com, wereldwijd
+│   ├── smoothcomp.py              # ADCC (wereldwijd) + Overig (Europa) – smoothcomp.com
 │   ├── manual.py                  # handmatige toernooien uit data/manual_tournaments.json
-│   └── _template.py               # sjabloon voor een nieuwe bron (AJP, Grappling Industries, ...)
+│   └── _template.py               # sjabloon voor een nieuwe bron (bv. Grappling Industries)
 ├── data/
 │   ├── tournaments.json           # de output (wordt automatisch bijgewerkt)
 │   └── manual_tournaments.json    # zelf toernooien toevoegen
@@ -31,7 +35,7 @@ bjj-tracker/
 ├── config.py                      # al je instellingen: landen, waarschuwingsdagen, thuisluchthavens
 ├── run_all.py                     # draait alle scrapers en voegt alles samen
 ├── flight_checker.py              # vluchtmodule (voorbereid, nog niet actief)
-├── index.html                     # de website (Tailwind via CDN + vanilla JS)
+├── index.html                     # de website (Tailwind via CDN + vanilla JS, design tokens bovenin)
 ├── requirements.txt
 └── .nojekyll                      # zorgt dat GitHub Pages de bestanden ongewijzigd serveert
 ```
@@ -56,9 +60,13 @@ bjj-tracker/
 ```jsonc
 {
   "id": "ibjjf:european-championship-2027",
-  "source": "ibjjf", "organizer": "IBJJF",
+  "source": "ibjjf",                   // waar de data vandaan komt: ibjjf | ajp | smoothcomp | manual
+  "organization": "IBJJF",             // wie organiseert: IBJJF | AJP | ADCC | Overig
+  "event_type": "Continental",         // bv. International Open, Grand Slam, Open, Nationals
+  "organizer": "IBJJF",                // federatie/club, bv. "BJJFNL" of "AJP Tour"
   "name": "European IBJJF Jiu-Jitsu Championship 2027",
   "url": "https://ibjjf.com/events/european-championship-2027",
+  "registration_url": "https://app.ibjjfdb.com/...",   // directe inschrijflink (indien bekend)
   "start_date": "2027-01-21", "end_date": "2027-01-25",
   "city": "Lisbon", "country": "Portugal", "country_code": "PT",
   "venue": null, "region": "Europa", "nearest_airport": "LIS",
@@ -89,22 +97,36 @@ bjj-tracker/
 }
 ```
 
-## 3. Hoe de bronnen werken (gecontroleerd op de echte sites, december 2026)
+## 3. Organisaties en bronnen (gecontroleerd op de echte sites, december 2026)
 
-| Bron | Wat we ophalen | Wat je krijgt |
-|---|---|---|
-| **IBJJF** | De officiële kalender-API `https://ibjjf.com/api/v1/events/calendar.json` (alle toernooien), en per komend toernooi de detailpagina. | Naam, datums, stad, land, zaal, Gi/No-Gi, label *Major*/*Kids*, **alle prijsstappen** (eerste = early bird, dan regular en late), Combo-prijs (Gi + No-Gi), **definitieve registratiedeadline** en de **directe inschrijflink** (app.ibjjfdb.com). |
-| **Smoothcomp** | De lijst `https://smoothcomp.com/en/events/upcoming`, waarin alle komende events als JSON staan (`var events = [...]`). Gefilterd op BJJ Gi (groep 1), BJJ No-Gi (7), Grappling (3) en ADCC (4), in Europese landen. Seminars worden overgeslagen. | Naam, datums, stad, land, Gi/No-Gi, organisator en de **directe link naar de eventpagina** (daar staat ook de inschrijfknop). |
+Elk toernooi heeft twee velden die je niet moet verwarren:
+- `source`: **waar** de data vandaan komt (`ibjjf`, `ajp`, `smoothcomp`, `manual`);
+- `organization`: **wie** het toernooi organiseert (`IBJJF`, `AJP`, `ADCC`, `Overig`).
 
-**Beperking Smoothcomp:** de detailpagina's van Smoothcomp-events (met early bird en prijzen)
-zitten achter een Cloudflare-botcheck. Die omzeilen we bewust niet. Daarom tonen
-Smoothcomp-toernooien geen early-birddatum: klik op **Bekijk & inschrijven**. Wil je voor een
-specifiek toernooi toch een early-bird-alarm, zet het dan met deadlines in
-`data/manual_tournaments.json`.
+| Organisatie | Bron | Bereik | Wat je krijgt |
+|---|---|---|---|
+| **IBJJF** | `scrapers/ibjjf.py`: officiële kalender-API `ibjjf.com/api/v1/events/calendar.json` + detailpagina per toernooi | Wereldwijd | Naam, datums, stad, land, zaal, Gi/No-Gi, type, label *Major*/*Kids*, **alle prijsstappen** (early bird → regulier → laat), Combo-prijs, **inschrijfdeadline** en **directe inschrijflink** |
+| **AJP** | `scrapers/ajp.py`: `ajptour.com/en/events/upcoming` (AJP draait op Smoothcomp-software; geparsed door `smoothcomp_platform.py`) | Wereldwijd | Naam, datums, stad, land, Gi/No-Gi (uit de titel), type (Grand Slam, International, National, Regional…), link naar de eventpagina (= inschrijven) |
+| **ADCC** | `scrapers/smoothcomp.py`: ADCC Opens en Nationals op `smoothcomp.com` (herkend via titel of `adcc*.smoothcomp.com`) | Wereldwijd | Zoals AJP |
+| **Overig** | `scrapers/smoothcomp.py`: BJJ Gi (groep 1), No-Gi (7), Grappling (3) op `smoothcomp.com` | Europa (`SMOOTHCOMP_COUNTRIES`) | Zoals AJP, plus de federatie (bv. BJJFNL) |
+| *alle* | `scrapers/manual.py`: `data/manual_tournaments.json` | Wat je invult | Alles wat je invult, ook early bird en prijzen |
 
-Werkt een bron ineens niet meer (status `error` bovenaan de site)? Dan is de site waarschijnlijk
-veranderd. De uitleg bovenin `scrapers/ibjjf.py` en `scrapers/smoothcomp.py` vertelt waar je moet
-kijken. De oude data blijft intussen gewoon staan.
+Welke organisatie een event krijgt, staat op één plek: **`scrapers/organizations.py`**
+(regex op titel + host, met uitzonderingen zoals "REGLAS IBJJF & ADCC"). Daar staan ook de eventtypes.
+
+**Beperkingen (bewust):**
+- **Smoothcomp en AJP:** de detailpagina's van events (early bird, prijzen) zitten achter een
+  Cloudflare-botcheck. Die omzeilen we niet. Deze toernooien hebben daarom geen early-birddatum.
+  Op de site staat dan "Prijs op website".
+- **ADCC:** adcombat.com zit ook achter Cloudflare. ADCC Opens en Nationals komen via Smoothcomp
+  binnen. Grote events zoals de **ADCC World Championship of Trials** die niet op Smoothcomp staan,
+  zet je in `data/manual_tournaments.json` met `"organization": "ADCC"`.
+- Officiële IBJJF-toernooien komen alleen uit `ibjjf.py`. "IBJJF" in een Smoothcomp-titel (sponsorprijs,
+  regelset) telt als Overig.
+
+Werkt een bron ineens niet meer (rode stip bovenaan de site)? Dan is de site waarschijnlijk veranderd.
+De uitleg bovenin het betreffende bestand in `scrapers/` vertelt waar je moet kijken. De oude data
+blijft intussen gewoon staan.
 
 ## 4. Stap voor stap op GitHub zetten
 
@@ -152,14 +174,30 @@ landen (`SMOOTHCOMP_COUNTRIES = ["NL", "BE", "DE"]` voor alleen die landen), zoe
 Zet het in `data/manual_tournaments.json` (zie het voorbeeld; haal `"example": true` weg).
 Alleen `name` en `start_date` zijn verplicht.
 
-### Een nieuwe toernooisite toevoegen (bv. AJP Tour of Grappling Industries)
-1. Kopieer `scrapers/_template.py` naar `scrapers/ajp.py` en pas `SOURCE`, de URL en de
+### Het ontwerp aanpassen
+Alle kleuren staan als design tokens bovenin `index.html` (`:root { --bg, --surface, --accent, ... }`).
+Eén accentkleur (matgroen `#2F5D50`); de rest is neutraal grijs. Pas je `--accent` aan, dan volgt
+de hele site. Componenten (`.btn-primary`, `.segmented`, `.org`, `.tag`, …) staan in het
+`<style type="text/tailwindcss">`-blok daaronder.
+
+### Een nieuwe organisatie toevoegen (bv. NAGA)
+1. Voeg een regel toe aan `ORGANIZATIONS` in `scrapers/organizations.py` (titel-regex en eventueel host).
+2. Voeg eventtypes toe aan `EVENT_TYPES`.
+3. Zet de naam in `ORG_ORDER` (in `organizations.py` én in `index.html`).
+Draait de organisatie op Smoothcomp, dan is dit alles: de bestaande Smoothcomp-scraper labelt ze dan vanzelf.
+
+### Een nieuwe bron toevoegen (bv. Grappling Industries)
+1. Kopieer `scrapers/_template.py` naar `scrapers/grappling_industries.py` en pas `SOURCE`, de URL en de
    parse-logica aan. Gebruik de helpers uit `base.py` (`parse_date_range`, `split_location`,
    `detect_style`, `extract_deadlines`, `jsonld_events`, …).
-2. In `scrapers/__init__.py`: `from scrapers import ajp` en `"ajp": ajp.scrape`.
-3. In `config.py`: `ENABLED_SOURCES["ajp"] = True`.
-4. Test: `python run_all.py --only ajp --dry-run`.
-5. Optioneel: in `index.html` bij `SOURCE_LABELS` een mooie naam toevoegen (`ajp: "AJP Tour"`).
+2. In `scrapers/__init__.py`: `from scrapers import grappling_industries` en `"grappling_industries": grappling_industries.scrape`.
+3. In `config.py`: `ENABLED_SOURCES["grappling_industries"] = True`.
+4. Test: `python run_all.py --only grappling_industries --dry-run`.
+5. Optioneel: in `index.html` bij `SOURCE_LABELS` en `SOURCE_SITES` een naam toevoegen.
+6. Eerste echte run met een nieuwe bron of een ruimer filter? Gebruik `python run_all.py --seed`
+   zodat niet honderden bestaande toernooien ineens als NIEUW verschijnen. (De allereerste run van
+   een gloednieuwe bron doet dit al automatisch.)
+Draait de site op Smoothcomp-software (zoals ajptour.com)? Kopieer dan `scrapers/ajp.py`: dat is ±20 regels.
 
 Breekt je nieuwe scraper? Dan heeft dat geen effect op de andere bronnen.
 

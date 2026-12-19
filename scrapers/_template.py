@@ -1,5 +1,5 @@
 """
-SJABLOON voor een nieuwe bron (bv. AJP Tour, Grappling Industries, een lokale open).
+SJABLOON voor een nieuwe bron (bv. Grappling Industries of een lokale open).
 
 Zo voeg je een bron toe:
   1. Kopieer dit bestand naar scrapers/<naam>.py (bv. scrapers/ajp.py).

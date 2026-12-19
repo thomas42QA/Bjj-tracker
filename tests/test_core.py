@@ -15,7 +15,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import run_all  # noqa: E402
-from scrapers import base, ibjjf, smoothcomp  # noqa: E402
+from scrapers import ajp, base, ibjjf, organizations, smoothcomp  # noqa: E402
 
 REF = date(2026, 12, 11)
 
@@ -137,6 +137,12 @@ SC_EVENTS = [
      "location_country": "NL", "location_city": "Utrecht", "categoryGroups": ["7"], "startdate": "2027-03-05", "enddate": "2027-03-05"},
     {"id": 6666, "title": "Judo Cup Amsterdam", "url": "https://smoothcomp.com/en/event/6666", "eventEnded": False,
      "location_country": "NL", "location_city": "Amsterdam", "categoryGroups": ["26"], "startdate": "2027-03-05", "enddate": "2027-03-05"},
+    {"id": 7777, "title": "ADCC US Open - Los Angeles, CA", "url": "https://adcc.smoothcomp.com/en/event/7777",
+     "eventEnded": False, "location_country": "US", "location_city": "Los Angeles",
+     "categoryGroups": ["4"], "startdate": "2027-01-09", "enddate": "2027-01-09"},
+    {"id": 8888, "title": "CBJJG SUMMER OPEN 2027 GI&NOGI (REGLAS IBJJF & ADCC)", "url": "https://smoothcomp.com/en/event/8888",
+     "eventEnded": False, "location_country": "PE", "location_city": "Lima",
+     "categoryGroups": ["4", "1"], "startdate": "2027-02-07", "enddate": "2027-02-07"},
 ]
 SC_LIST = ("<html><head><script>var searchData = {tab: 'upcoming'}\n var events = "
            + json.dumps(SC_EVENTS) + "\n</script></head><body></body></html>")
@@ -157,6 +163,7 @@ class ScraperTests(unittest.TestCase):
         self.assertEqual(euro["region"], "Europa")
         self.assertEqual(euro["style"], "gi")
         self.assertIn("major", euro["tags"])
+        self.assertEqual(euro["organization"], "IBJJF")
         reg = euro["registration"]
         self.assertEqual(reg["early_bird"], {"deadline": "2026-12-20", "price": 140.0, "currency": "USD"})
         self.assertEqual(reg["regular"]["price"], 173.0)
@@ -178,14 +185,63 @@ class ScraperTests(unittest.TestCase):
         with mock.patch.object(base, "fetch", fake_fetch({smoothcomp.LIST_URL: SC_LIST})):
             items = smoothcomp.scrape(None)
         by_id = {t["id"]: t for t in items}
-        # judo, VS en seminar eruit
-        self.assertEqual(set(by_id), {"smoothcomp:1111", "smoothcomp:3333"})
+        # judo, seminar en lokale events buiten Europa eruit; ADCC wél wereldwijd
+        self.assertEqual(set(by_id), {"smoothcomp:1111", "smoothcomp:3333", "smoothcomp:7777"})
+        self.assertEqual(by_id["smoothcomp:7777"]["organization"], "ADCC")
+        self.assertEqual(by_id["smoothcomp:7777"]["event_type"], "Open")
+        self.assertEqual(by_id["smoothcomp:7777"]["style"], "nogi")
+        self.assertEqual(by_id["smoothcomp:1111"]["organization"], "Overig")
         dutch = by_id["smoothcomp:1111"]
         self.assertEqual((dutch["country_code"], dutch["city"]), ("NL", "Rotterdam"))
         self.assertEqual(dutch["style"], "both")
         self.assertEqual(dutch["organizer"], "BJJFNL")
         self.assertEqual(dutch["end_date"], "2027-02-21")
         self.assertEqual(by_id["smoothcomp:3333"]["style"], "nogi")
+
+
+AJP_EVENTS = [
+    {"id": 1582, "title": "AJP TOUR PARIS INTERNATIONAL JIU-JITSU CHAMPIONSHIP 2027 - GI & NO-GI",
+     "url": "https://ajptour.com/en/event/1582", "eventEnded": False, "location_country": "FR",
+     "location_city": "Paris", "categoryGroups": ["1"], "startdate": "2027-01-31", "enddate": "2027-02-01"},
+    {"id": 1574, "title": "AJP TOUR ABU DHABI INTERNATIONAL JIU-JITSU CHAMPIONSHIP 2027 - GI",
+     "url": "https://ajptour.com/en/event/1574", "eventEnded": False, "location_country": "AE",
+     "location_city": "DUBAI ", "categoryGroups": ["1"], "startdate": "2027-01-15", "enddate": "2027-01-15"},
+    {"id": 1534, "title": "ABU DHABI GRAND SLAM JIU-JITSU WORLD TOUR 2026-2027 - ROME - GI & NO-GI",
+     "url": "https://ajptour.com/en/event/1534", "eventEnded": False, "location_country": "IT",
+     "location_city": "Rome", "categoryGroups": ["1"], "startdate": "2027-02-12", "enddate": "2027-02-14"},
+]
+AJP_LIST = "<html><script>var events = " + json.dumps(AJP_EVENTS) + "\n</script></html>"
+
+
+class AjpTests(unittest.TestCase):
+    def test_ajp(self):
+        with mock.patch.object(base, "fetch", fake_fetch({ajp.LIST_URL: AJP_LIST})):
+            items = {t["id"]: t for t in ajp.scrape(None)}
+        self.assertEqual(len(items), 3)
+        paris = items["ajp:1582"]
+        self.assertEqual((paris["organization"], paris["style"], paris["event_type"]), ("AJP", "both", "International"))
+        self.assertEqual(paris["country_code"], "FR")
+        self.assertEqual(paris["url"], "https://ajptour.com/en/event/1582")
+        self.assertEqual(items["ajp:1574"]["style"], "gi")
+        self.assertEqual(items["ajp:1574"]["city"], "Dubai")
+        self.assertEqual(items["ajp:1534"]["event_type"], "Grand Slam")
+
+
+class OrganizationTests(unittest.TestCase):
+    def test_classify(self):
+        c = organizations.classify
+        self.assertEqual(c("ADCC Belgium 2027"), "ADCC")
+        self.assertEqual(c("National Championship 2027", "https://adcc-australia.smoothcomp.com/en/event/1"), "ADCC")
+        self.assertEqual(c("CBJJG OPEN (REGLAS IBJJF & ADCC)"), "Overig")
+        self.assertEqual(c("AJP TOUR LISBON INTERNATIONAL"), "AJP")
+        self.assertEqual(c("Abu Dhabi Grand Slam Rome"), "AJP")
+        self.assertEqual(c("BJJ Dutch Open 2026 GI"), "Overig")
+
+    def test_event_type(self):
+        e = organizations.event_type
+        self.assertEqual(e("IBJJF", "x", "[city name] International Open Kids"), "International Open Kids")
+        self.assertEqual(e("ADCC", "ADCC European Trials 2027"), "Trials")
+        self.assertEqual(e("Overig", "Dutch Open"), None)
 
 
 class MergeTests(unittest.TestCase):

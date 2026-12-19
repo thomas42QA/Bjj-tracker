@@ -23,7 +23,7 @@ from datetime import date
 from urllib.parse import urljoin
 
 import config
-from scrapers import base
+from scrapers import base, organizations
 
 log = logging.getLogger("radar.ibjjf")
 
@@ -144,6 +144,8 @@ def _build(ev: dict, detail: dict) -> dict:
     url = urljoin(BASE_URL, ev.get("pageUrl") or "/events/calendar")
     t = base.make_tournament(
         SOURCE, ev.get("id") or ev.get("pageUrl"), name, url,
+        organization=organizations.IBJJF,
+        event_type=organizations.event_type(organizations.IBJJF, name, ev.get("championshipType")),
         organizer="IBJJF",
         start_date=start, end_date=end,
         city=detail.get("city") or ev.get("city"),
