@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-19T18:17:31+00:00",
+    "generated_at": "2026-12-19T18:23:47+00:00",
     "generated_for_date": "2026-12-19",
     "count": 526,
     "settings": {
@@ -18,33 +18,33 @@
         "status": "ok",
         "count": 379,
         "error": null,
-        "duration_s": 3.2,
-        "checked_at": "2026-12-19T18:17:31+00:00",
-        "last_success": "2026-12-19T18:17:31+00:00"
+        "duration_s": 2.8,
+        "checked_at": "2026-12-19T18:23:47+00:00",
+        "last_success": "2026-12-19T18:23:47+00:00"
       },
       "ibjjf": {
         "status": "ok",
         "count": 77,
         "error": null,
-        "duration_s": 101.0,
-        "checked_at": "2026-12-19T18:17:31+00:00",
-        "last_success": "2026-12-19T18:17:31+00:00"
+        "duration_s": 101.2,
+        "checked_at": "2026-12-19T18:23:47+00:00",
+        "last_success": "2026-12-19T18:23:47+00:00"
       },
       "manual": {
         "status": "ok",
         "count": 0,
         "error": null,
         "duration_s": 0.0,
-        "checked_at": "2026-12-19T18:17:31+00:00",
-        "last_success": "2026-12-19T18:17:31+00:00"
+        "checked_at": "2026-12-19T18:23:47+00:00",
+        "last_success": "2026-12-19T18:23:47+00:00"
       },
       "ajp": {
         "status": "ok",
         "count": 62,
         "error": null,
-        "duration_s": 0.8,
-        "checked_at": "2026-12-19T18:17:31+00:00",
-        "last_success": "2026-12-19T18:17:31+00:00"
+        "duration_s": 0.6,
+        "checked_at": "2026-12-19T18:23:47+00:00",
+        "last_success": "2026-12-19T18:23:47+00:00"
       }
     },
     "organizations": [
