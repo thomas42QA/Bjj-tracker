@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Toernooiradar · BJJ & grappling</title>
-  <meta name="description" content="Komende BJJ- en grapplingtoernooien van IBJJF, AJP, ADCC en lokale opens, met early-bird- en inschrijfdeadlines.">
+  <meta name="description" content="Komende BJJ- en grapplingtoernooien van IBJJF, AJP, ADCC, CBJJE en lokale opens, met early-bird- en inschrijfdeadlines.">
   <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232F5D50'/><circle cx='16' cy='16' r='6' fill='none' stroke='%23F2F7F5' stroke-width='2.5'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,7 @@
       --warn: #C2A06A;          /* ingetogen amber: early bird loopt af */
       --danger: #C07A70;        /* ingetogen klei: inschrijving sluit */
     }
+    input[type="date"] { color-scheme: dark; }
   </style>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -136,7 +137,7 @@
     <p class="eyebrow">BJJ &amp; grappling · Europa en wereldwijd</p>
     <h1 class="mt-3 text-[34px] sm:text-[44px] leading-[1.05] font-semibold tracking-[-0.025em]">Komende toernooien</h1>
     <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-fg-2">
-      IBJJF, AJP, ADCC en lokale opens. Dagelijks bijgewerkt, met early-bird- en inschrijfdeadlines.
+      IBJJF, AJP, ADCC, CBJJE en lokale opens. Dagelijks bijgewerkt, met early-bird- en inschrijfdeadlines.
     </p>
     <div id="stats" class="mt-8 flex flex-wrap gap-x-8 gap-y-3"></div>
   </section>
@@ -194,12 +195,13 @@
   </section>
 
   <!-- ===================== Lijst ===================== -->
+  <div id="ovr-banner" class="hidden mt-6 rounded-xl border border-line bg-surface px-4 py-3 text-[13px] flex flex-col sm:flex-row sm:items-center gap-3"></div>
   <section id="list" class="py-8 space-y-10" aria-live="polite"></section>
 </main>
 
 <footer class="border-t border-line">
   <div class="mx-auto max-w-6xl px-5 sm:px-8 py-8 text-[12px] leading-relaxed text-fg-3 flex flex-col sm:flex-row gap-2 sm:justify-between">
-    <p>Bronnen: ibjjf.com, ajptour.com en smoothcomp.com. Dagelijks automatisch bijgewerkt.</p>
+    <p>Bronnen: ibjjf.com, ajptour.com, cbjje.com.br en smoothcomp.com. Dagelijks automatisch bijgewerkt.</p>
     <p>Prijzen en deadlines kunnen afwijken. Controleer altijd de officiële pagina.</p>
   </div>
 </footer>
@@ -213,19 +215,27 @@
   // ------------------------------------------------------------------
   const DATA_URL = "data/tournaments.json";
   const STORAGE_KEY = "bjj-radar-filters-v2";
-  const ORG_ORDER = ["IBJJF", "AJP", "ADCC", "Overig"];
-  const SOURCE_LABELS = { ibjjf: "IBJJF", ajp: "AJP Tour", smoothcomp: "Smoothcomp", manual: "Handmatig" };
-  const SOURCE_SITES = { ibjjf: "ibjjf.com", ajp: "ajptour.com", smoothcomp: "smoothcomp.com", manual: "Handmatig ingevoerd" };
+  const ORG_ORDER = ["IBJJF", "AJP", "ADCC", "CBJJE", "Overig"];
+  const SOURCE_LABELS = { ibjjf: "IBJJF", ajp: "AJP Tour", cbjje: "CBJJE", smoothcomp: "Smoothcomp", manual: "Handmatig" };
+  const SOURCE_SITES = { ibjjf: "ibjjf.com", ajp: "ajptour.com", cbjje: "cbjje.com.br", smoothcomp: "smoothcomp.com", manual: "Handmatig ingevoerd" };
   // Afkortingen die hoofdletters houden als we een titel in HOOFDLETTERS rustiger weergeven.
   const KEEP_UPPER = new Set(["AJP", "ADCC", "IBJJF", "BJJ", "GI", "NOGI", "NAGA", "UAEJJF", "JJIF", "UK", "USA", "US", "EU",
     "MMA", "II", "III", "IV", "VI", "VII", "VIII", "IX", "XI", "XII", "U18", "U21", "GSLS", "CBJJ", "CBJJG", "SJJIF", "AGF",
-    "ASE", "RFS", "SSWL", "NL", "BE", "DE", "FR", "CHF", "AJT", "KIN", "BJJFNL"]);
+    "ASE", "RFS", "SSWL", "NL", "BE", "DE", "FR", "CHF", "AJT", "KIN", "BJJFNL", "CBJJE", "IFBJJS", "SP", "RJ"]);
   const STYLE_LABELS = { gi: "Gi", nogi: "No-Gi", both: "Gi + No-Gi", unknown: null };
   const STEP_LABELS = { early_bird: "Early bird", regular: "Regulier", late: "Laat" };
   const NO_PRICE_TEXT = {
     smoothcomp: "Prijzen en early bird staan op de eventpagina (die kan niet automatisch worden uitgelezen).",
     ajp: "Prijzen en early bird staan op de AJP-eventpagina (die kan niet automatisch worden uitgelezen).",
+    cbjje: "Prijzen staan op het CBJJE-inschrijfplatform (die kan niet automatisch worden uitgelezen).",
   };
+  // Handmatige prijzen: lokaal in deze browser, en permanent via data/price_overrides.json op GitHub.
+  const OVR_KEY = "bjj-radar-price-overrides-v1";
+  const OVR_URL = "data/price_overrides.json";
+  const CURRENCIES = ["EUR", "USD", "GBP", "CHF", "BRL", "SEK", "DKK", "NOK", "PLN"];
+  let SERVER_FILE = { overrides: {} };
+  let LOCAL_OVR = {};
+  const editing = new Set();
 
   let DATA = { meta: {}, tournaments: [] };
   let SETTINGS = { new_days: 7, early_bird_warning_days: 7, registration_warning_days: 7 };
@@ -426,7 +436,13 @@
   }
 
   function priceTable(t, d) {
+    if (editing.has(t.id)) return priceForm(t);
     const reg = t.registration || {};
+    const manual = reg.manual_override;
+    const editBtn = `<div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <button class="btn-ghost" data-action="edit-price" data-id="${esc(t.id)}">${manual ? "Aanpassen" : "Prijs invullen"}</button>
+      ${manual ? `<span class="tag">handmatig</span>${t._local ? `<span class="text-[12px] text-fg-3">alleen in deze browser</span>` : ""}` : ""}
+    </div>`;
     const rows = [];
     for (const key of ["early_bird", "regular", "late"]) {
       const s = reg[key] || {};
@@ -448,14 +464,41 @@
         <td class="pt-2.5 num text-right ${soon ? "text-danger" : "text-fg-3"}">${d.fd < 0 ? "gesloten" : rel(d.fd)}</td></tr>`);
     }
     if (!rows.length) {
-      return `<p class="text-[13px] leading-relaxed text-fg-3">${esc(NO_PRICE_TEXT[t.source] || "Nog geen prijzen of deadlines gepubliceerd.")}</p>`;
+      return `<p class="text-[13px] leading-relaxed text-fg-3">${esc(NO_PRICE_TEXT[t.source] || "Nog geen prijzen of deadlines gepubliceerd.")}</p>${editBtn}`;
     }
     const main = (reg.price_steps || [])[0]?.label;
     const extra = (reg.price_steps || []).filter((s) => s.label && s.label !== main).find((s) => daysUntil(s.deadline) >= 0);
     const extraLine = extra
       ? `<p class="mt-3 text-[12px] text-fg-3">${esc(/combo/i.test(extra.label) ? "Combo (Gi + No-Gi)" : extra.label)}:
          <span class="num text-fg-2">${money(extra.price, extra.currency)}</span> t/m ${fmt(extra.deadline)}</p>` : "";
-    return `<table class="w-full text-[13px]"><tbody>${rows.join("")}</tbody></table>${extraLine}`;
+    return `<table class="w-full text-[13px]"><tbody>${rows.join("")}</tbody></table>${extraLine}${editBtn}`;
+  }
+
+  function priceForm(t) {
+    const reg = t.registration || {};
+    const cur = ["early_bird", "regular", "late"].map((k) => reg[k]?.currency).find(Boolean) || "EUR";
+    const line = (key) => {
+      const s = reg[key] || {};
+      return `<div class="grid grid-cols-[72px_minmax(0,1fr)_96px] items-center gap-2">
+        <span class="text-fg-2">${STEP_LABELS[key]}</span>
+        <input class="field !h-9 !px-2 num" type="date" name="${key}_deadline" value="${esc(s.deadline || "")}" aria-label="${STEP_LABELS[key]} t/m">
+        <input class="field !h-9 !px-2 num" type="number" min="0" step="1" inputmode="decimal" name="${key}_price" value="${s.price ?? ""}" placeholder="bedrag" aria-label="${STEP_LABELS[key]} bedrag">
+      </div>`;
+    };
+    return `<form data-price-form="${esc(t.id)}" class="space-y-2 text-[13px]">
+      ${["early_bird", "regular", "late"].map(line).join("")}
+      <div class="grid grid-cols-[72px_minmax(0,1fr)_96px] items-center gap-2 pt-2 border-t border-line">
+        <span class="text-fg-2">Sluit</span>
+        <input class="field !h-9 !px-2 num" type="date" name="final_deadline" value="${esc(reg.final_deadline || "")}" aria-label="Sluitdatum">
+        <select class="select !h-9 !px-2" name="currency" aria-label="Valuta">${CURRENCIES.map((c) => `<option${c === cur ? " selected" : ""}>${c}</option>`).join("")}</select>
+      </div>
+      <p class="text-[12px] text-fg-3 leading-relaxed">Datum = laatste dag van die prijs. Laat leeg wat je niet weet.</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="submit" class="btn-primary">Opslaan</button>
+        <button type="button" class="btn-ghost" data-action="cancel-price" data-id="${esc(t.id)}">Annuleren</button>
+        ${reg.manual_override ? `<button type="button" class="btn-ghost" data-action="delete-price" data-id="${esc(t.id)}">Verwijderen</button>` : ""}
+      </div>
+    </form>`;
   }
 
   function travel(t) {
@@ -501,6 +544,119 @@
       ${block("Locatie &amp; reis", travel(t))}
       ${block("Details", info(t, d))}
     </div>`;
+  }
+
+  // ------------------------------------------------------------------
+  // Handmatige prijzen
+  // ------------------------------------------------------------------
+  const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  // Past een override (zelfde formaat als data/price_overrides.json) toe op een toernooi.
+  function applyOverride(t, o) {
+    if (!t._origReg) t._origReg = JSON.parse(JSON.stringify(t.registration || {}));
+    const reg = JSON.parse(JSON.stringify(t._origReg));
+    const steps = [];
+    for (const key of ["early_bird", "regular", "late"]) {
+      const s = o[key];
+      if (!s || (!s.deadline && s.price == null)) continue;
+      reg[key] = { deadline: s.deadline || null, price: s.price ?? null, currency: s.currency || o.currency || "EUR" };
+      steps.push({ label: null, ...reg[key] });
+    }
+    if (steps.length) reg.price_steps = steps;
+    const deadlines = ["early_bird", "regular", "late"].map((k) => reg[k]?.deadline).filter(Boolean).sort();
+    reg.final_deadline = o.final_deadline || reg.final_deadline || deadlines[deadlines.length - 1] || null;
+    reg.manual_override = true;
+    t.registration = reg;
+  }
+
+  function resetOverride(t) {
+    if (t._origReg) { t.registration = t._origReg; delete t._origReg; }
+    delete t._local;
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(OVR_KEY, JSON.stringify(LOCAL_OVR)); } catch { /* privémodus */ }
+  }
+
+  function readForm(form) {
+    const f = new FormData(form);
+    const o = { currency: f.get("currency") || "EUR" };
+    for (const key of ["early_bird", "regular", "late"]) {
+      const deadline = f.get(`${key}_deadline`) || null;
+      const raw = String(f.get(`${key}_price`) || "").replace(",", ".").trim();
+      const price = raw === "" || isNaN(Number(raw)) ? null : Number(raw);
+      if (deadline || price != null) o[key] = { deadline, price };
+    }
+    if (f.get("final_deadline")) o.final_deadline = f.get("final_deadline");
+    return Object.keys(o).length > 1 ? o : null;
+  }
+
+  function refreshItem(id) {
+    const item = ALL.find((x) => x.t.id === id);
+    if (!item) return;
+    item.d = derive(item.t);
+    const node = document.querySelector(`article[data-id="${CSS.escape(id)}"]`);
+    if (node) node.outerHTML = row(item.t, item.d);
+    renderBanner();
+  }
+
+  function setOverride(id, o) {
+    const item = ALL.find((x) => x.t.id === id);
+    if (!item) return;
+    resetOverride(item.t);
+    const server = SERVER_FILE.overrides[id];
+    if (o) {
+      applyOverride(item.t, o);
+      if (server && sameJson(server, o)) delete LOCAL_OVR[id];
+      else { LOCAL_OVR[id] = o; item.t._local = true; }
+    } else if (server) {
+      // Staat al op GitHub: lokaal "null" onthouden, zodat hij uit de export verdwijnt.
+      LOCAL_OVR[id] = null; item.t._local = true;
+    } else {
+      delete LOCAL_OVR[id];
+    }
+    saveLocal();
+    editing.delete(id);
+    refreshItem(id);
+  }
+
+  // Volledige inhoud voor data/price_overrides.json (GitHub-versie + lokale wijzigingen).
+  function exportFile() {
+    const merged = { ...SERVER_FILE.overrides };
+    for (const [id, o] of Object.entries(LOCAL_OVR)) { if (o) merged[id] = o; else delete merged[id]; }
+    return JSON.stringify({ ...SERVER_FILE, overrides: merged }, null, 2) + "\n";
+  }
+
+  // <user>.github.io/<repo>/ -> bewerkpagina van het bestand op GitHub.
+  function githubEditUrl() {
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    const repo = location.pathname.split("/").filter(Boolean)[0];
+    return m && repo ? `https://github.com/${m[1]}/${repo}/edit/main/${OVR_URL}` : "";
+  }
+
+  function renderBanner() {
+    const n = Object.keys(LOCAL_OVR).length;
+    const el = $("ovr-banner");
+    el.classList.toggle("hidden", !n);
+    if (!n) return;
+    const gh = githubEditUrl();
+    el.innerHTML = `<p class="text-fg-2 flex-1"><span class="num text-fg">${n}</span> ${n === 1 ? "prijswijziging" : "prijswijzigingen"} alleen in deze browser.
+        <span class="text-fg-3">Plak ze in het bestand op GitHub, dan blijven ze staan op al je apparaten en bij elke update.</span></p>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button class="btn-primary" data-action="copy-ovr">Kopieer voor GitHub</button>
+        ${gh ? `<a class="btn-ghost" target="_blank" rel="noopener" href="${esc(gh)}">Open bestand op GitHub ${arrowOut}</a>` : ""}
+      </div>`;
+  }
+
+  async function copyExport(btn) {
+    const text = exportFile();
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = Object.assign(document.createElement("textarea"), { value: text });
+      document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    btn.textContent = "Gekopieerd ✓";
+    setTimeout(() => { btn.textContent = "Kopieer voor GitHub"; }, 2500);
   }
 
   // ------------------------------------------------------------------
@@ -623,7 +779,21 @@
       el.addEventListener(el.type === "search" ? "input" : "change",
         () => update({ [key]: el.type === "checkbox" ? el.checked : el.value }));
     }
+    document.addEventListener("submit", (e) => {
+      const form = e.target.closest("form[data-price-form]");
+      if (!form) return;
+      e.preventDefault();
+      setOverride(form.dataset.priceForm, readForm(form));
+    });
     document.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-action]");
+      if (act) {
+        const id = act.dataset.id;
+        if (act.dataset.action === "edit-price") { editing.add(id); return refreshItem(id); }
+        if (act.dataset.action === "cancel-price") { editing.delete(id); return refreshItem(id); }
+        if (act.dataset.action === "delete-price") return setOverride(id, null);
+        if (act.dataset.action === "copy-ovr") return copyExport(act);
+      }
       const el = e.target.closest("[data-org],[data-style],[data-status],[data-toggle],[data-reset],#f-reset");
       if (!el) return;
       if (el.matches("[data-org]")) return update({ org: el.dataset.org });
@@ -653,6 +823,22 @@
     }
     DATA.tournaments = DATA.tournaments || [];
     SETTINGS = { ...SETTINGS, ...(DATA.meta?.settings || {}) };
+    try {
+      const r = await fetch(`${OVR_URL}?v=${Date.now()}`);
+      if (r.ok) SERVER_FILE = await r.json();
+    } catch { /* optioneel bestand */ }
+    SERVER_FILE.overrides = SERVER_FILE.overrides || {};
+    try { LOCAL_OVR = JSON.parse(localStorage.getItem(OVR_KEY) || "{}") || {}; } catch { LOCAL_OVR = {}; }
+    // Lokale prijzen toepassen; wat inmiddels op GitHub staat (of niet meer bestaat) opruimen.
+    const byId = new Map(DATA.tournaments.map((t) => [t.id, t]));
+    for (const [id, o] of Object.entries(LOCAL_OVR)) {
+      const server = SERVER_FILE.overrides[id];
+      if (!byId.has(id) || (o && server && sameJson(o, server)) || (o === null && !server)) { delete LOCAL_OVR[id]; continue; }
+      const t = byId.get(id);
+      if (o) applyOverride(t, o);
+      t._local = true;
+    }
+    saveLocal();
     ALL = DATA.tournaments.map((t) => ({ t, d: derive(t) }));
 
     try { state = { ...DEFAULT_STATE, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch { state = { ...DEFAULT_STATE }; }
@@ -662,6 +848,7 @@
     syncInputs();
     bind();
     renderHeader();
+    renderBanner();
     render();
   }
 

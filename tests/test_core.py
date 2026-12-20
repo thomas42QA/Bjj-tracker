@@ -15,7 +15,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import run_all  # noqa: E402
-from scrapers import ajp, base, ibjjf, organizations, smoothcomp  # noqa: E402
+from scrapers import ajp, base, cbjje, ibjjf, organizations, smoothcomp  # noqa: E402
 
 REF = date(2026, 12, 11)
 
@@ -306,6 +306,67 @@ class InitialImportTests(unittest.TestCase):
                for x in run_all.merge({"tournaments": [], "meta": {}}, {"ibjjf": [t]}, st, date(2027, 1, 1))]
         self.assertFalse(out[0]["is_new"])
         self.assertTrue(out[0]["seeded"])
+
+
+
+CBJJE_HTML = """<html><body><div class="row">
+<div class="col-md-4"><div class="single-blog"><a href="https://eventocbjje.com.br/cbjje/evento/95/informacoes/"><img></a></div>
+ <div class="blog-meta"><span class="comments-type"><i></i> 26 até 29 Nov</span><span class="date-type"><i></i> Sâo Paulo - SP</span></div>
+ <div class="blog-text"><a href="https://eventocbjje.com.br/cbjje/evento/95/informacoes/"><h4>MUNDIAL CBJJE - JUVENIL / ADULTO / MASTER</h4></a></div></div>
+<div class="col-md-4"><div class="single-blog"><a href="https://eventocbjje.com.br/cbjje/evento/471/informacoes/"><img></a></div>
+ <div class="blog-meta"><span class="comments-type"><i></i> 28 Dez até 02 Jan</span><span class="date-type"><i></i> Rio de Janeiro - RJ</span></div>
+ <div class="blog-text"><a href="https://eventocbjje.com.br/cbjje/evento/471/informacoes/"><h4>Mundial Nogi 2027 Cbjje</h4></a></div></div>
+</div></body></html>"""
+
+
+class CbjjeTests(unittest.TestCase):
+    def test_dates(self):
+        self.assertEqual(cbjje.parse_pt_dates("30 e 31 Jan", REF), ("2027-01-30", "2027-01-31"))
+        self.assertEqual(cbjje.parse_pt_dates("12 Dez", REF), ("2026-12-12", "2026-12-12"))
+        self.assertEqual(cbjje.parse_pt_dates("28 Fev até 01 Mar", REF), ("2027-02-28", "2027-03-01"))
+        self.assertEqual(cbjje.parse_pt_dates("28 Dez até 02 Jan", REF), ("2026-12-28", "2027-01-02"))
+
+    def test_scrape(self):
+        with mock.patch.object(base, "fetch", fake_fetch({cbjje.LIST_URL: CBJJE_HTML})), \
+             mock.patch.object(base, "today_local", return_value=REF):
+            items = {t["id"]: t for t in cbjje.scrape(None)}
+        self.assertEqual(set(items), {"cbjje:95", "cbjje:471"})
+        mundial = items["cbjje:95"]
+        self.assertEqual((mundial["organization"], mundial["city"], mundial["country_code"]), ("CBJJE", "São Paulo", "BR"))
+        self.assertEqual(mundial["event_type"], "World Championship")
+        self.assertIn("major", mundial["tags"])
+        nogi = items["cbjje:471"]
+        self.assertEqual((nogi["style"], nogi["end_date"]), ("nogi", "2027-01-02"))
+        self.assertIn("eventocbjje.com.br", nogi["registration_url"])
+
+    def test_classify(self):
+        self.assertEqual(organizations.classify("European Championship", "https://bjjsport.smoothcomp.com/pt_BR/event/1"), "CBJJE")
+
+
+class PriceOverrideTests(unittest.TestCase):
+    def test_apply(self):
+        t = run_all.enrich_static(base.make_tournament("smoothcomp", "1", "Dutch Open", "https://x", start_date="2027-03-01"))
+        n = run_all.apply_price_overrides([t], {
+            "smoothcomp:1": {"currency": "EUR", "early_bird": {"deadline": "2027-01-10", "price": 40},
+                             "regular": {"deadline": "2027-02-01", "price": 55}},
+            "smoothcomp:onbekend": {"final_deadline": "2027-01-01"},
+            "_voorbeeld": {},
+        })
+        self.assertEqual(n, 1)
+        reg = t["registration"]
+        self.assertEqual(reg["early_bird"], {"deadline": "2027-01-10", "price": 40, "currency": "EUR"})
+        self.assertEqual(reg["final_deadline"], "2027-02-01")  # afgeleid van de laatste stap
+        self.assertTrue(reg["manual_override"])
+        out = run_all.compute_derived(t, date(2027, 1, 5))
+        self.assertTrue(out["flags"]["early_bird_closing_soon"])
+
+    def test_removed_override_does_not_stick(self):
+        old = run_all.enrich_static(base.make_tournament("ibjjf", "x", "X", "https://x", start_date="2027-03-01",
+            registration={"early_bird": {"deadline": "2027-01-10", "price": 40}, "manual_override": True}))
+        old["first_seen"] = old["last_seen"] = "2027-01-01"
+        fresh = {"ibjjf": [base.make_tournament("ibjjf", "x", "X", "https://x", start_date="2027-03-01")]}
+        out = run_all.merge({"tournaments": [old], "meta": {}}, fresh, {"ibjjf": {"status": "ok", "count": 1}}, date(2027, 1, 2))
+        self.assertIsNone(out[0]["registration"]["early_bird"]["deadline"])
 
 if __name__ == "__main__":
     unittest.main()

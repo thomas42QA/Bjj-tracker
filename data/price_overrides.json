@@ -1,0 +1,13 @@
+{
+  "_uitleg": "Prijzen en deadlines die je zelf invult, per toernooi-id. Ze worden bij elke run over de automatische data heen gelegd. Het makkelijkst vul je ze in op de website (open een toernooi -> 'Prijs invullen' -> 'Kopieer voor GitHub') en plak je de gekopieerde tekst hier.",
+  "_voorbeeld": {
+    "smoothcomp:12345": {
+      "currency": "EUR",
+      "early_bird": {"deadline": "2027-01-10", "price": 40},
+      "regular": {"deadline": "2027-02-01", "price": 55},
+      "late": {"deadline": "2027-02-14", "price": 70},
+      "final_deadline": "2027-02-14"
+    }
+  },
+  "overrides": {}
+}

@@ -16,9 +16,10 @@ import re
 IBJJF = "IBJJF"
 AJP = "AJP"
 ADCC = "ADCC"
+CBJJE = "CBJJE"
 OTHER = "Overig"
 
-ORG_ORDER = [IBJJF, AJP, ADCC, OTHER]
+ORG_ORDER = [IBJJF, AJP, ADCC, CBJJE, OTHER]
 
 # Herkenning op basis van titel en URL (voor platforms met events van meerdere organisaties,
 # zoals Smoothcomp). Volgorde telt: de eerste match wint.
@@ -37,6 +38,13 @@ ORGANIZATIONS = [
         "name": AJP,
         "title_re": re.compile(r"\bajp\b|abu dhabi (?:grand slam|world professional|kings)", re.I),
         "host_re": re.compile(r"(^|\.)ajptour\.com$|^ajp\.", re.I),
+        "exclude_re": None,
+    },
+    {
+        # Confederação Brasileira de Jiu-Jitsu Esportivo; internationaal ook als IFBJJS / bjj.international
+        "name": CBJJE,
+        "title_re": re.compile(r"\bcbjje\b|\bifbjjs\b", re.I),
+        "host_re": re.compile(r"(^|\.)(?:event)?cbjje\.com\.br$|^bjjsport\.smoothcomp\.com$", re.I),
         "exclude_re": None,
     },
     {
@@ -74,6 +82,14 @@ EVENT_TYPES = {
         (r"\bnationals?\b", "Nationals"),
         (r"\bopen\b", "Open"),
         (r"championship|cup", "Championship"),
+    ],
+    CBJJE: [
+        (r"\bmundial\b|world", "World Championship"),
+        (r"europe|european|europeu", "Continental"),
+        (r"brasileiro|brazilian national", "National"),
+        (r"\bpaulista\b|\bestadual\b|state", "State"),
+        (r"\bta[çc]a\b|\bcopa\b|\bcup\b", "Cup"),
+        (r"\bopen\b|\baberto\b", "Open"),
     ],
     OTHER: [],
 }

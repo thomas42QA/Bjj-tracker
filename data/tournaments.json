@@ -1,9 +1,9 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-20T10:56:06+00:00",
+    "generated_at": "2026-12-20T21:51:48+00:00",
     "generated_for_date": "2026-12-20",
-    "count": 525,
+    "count": 532,
     "settings": {
       "new_days": 7,
       "early_bird_warning_days": 7,
@@ -16,41 +16,50 @@
     "sources": {
       "smoothcomp": {
         "status": "ok",
-        "count": 371,
+        "count": 370,
         "error": null,
-        "duration_s": 3.6,
-        "checked_at": "2026-12-20T10:56:06+00:00",
-        "last_success": "2026-12-20T10:56:06+00:00"
+        "duration_s": 2.4,
+        "checked_at": "2026-12-20T21:50:45+00:00",
+        "last_success": "2026-12-20T21:50:45+00:00"
       },
       "ibjjf": {
         "status": "ok",
         "count": 77,
         "error": null,
-        "duration_s": 121.1,
-        "checked_at": "2026-12-20T10:56:06+00:00",
-        "last_success": "2026-12-20T10:56:06+00:00"
+        "duration_s": 107.9,
+        "checked_at": "2026-12-20T21:50:45+00:00",
+        "last_success": "2026-12-20T21:50:45+00:00"
       },
       "manual": {
         "status": "ok",
         "count": 0,
         "error": null,
         "duration_s": 0.0,
-        "checked_at": "2026-12-20T10:56:06+00:00",
-        "last_success": "2026-12-20T10:56:06+00:00"
+        "checked_at": "2026-12-20T21:50:45+00:00",
+        "last_success": "2026-12-20T21:50:45+00:00"
       },
       "ajp": {
-        "status": "error",
-        "count": 0,
-        "error": "HTTPError: 403 Client Error: Forbidden for url: https://ajptour.com/en/events/upcoming",
-        "duration_s": 0.1,
-        "checked_at": "2026-12-20T10:56:06+00:00",
-        "last_success": "2026-12-19T18:23:47+00:00"
+        "status": "ok",
+        "count": 61,
+        "error": null,
+        "duration_s": 0.8,
+        "checked_at": "2026-12-20T21:50:45+00:00",
+        "last_success": "2026-12-20T21:50:45+00:00"
+      },
+      "cbjje": {
+        "status": "ok",
+        "count": 5,
+        "error": null,
+        "duration_s": 1.2,
+        "checked_at": "2026-12-20T21:51:48+00:00",
+        "last_success": "2026-12-20T21:51:48+00:00"
       }
     },
     "organizations": [
       "IBJJF",
       "AJP",
       "ADCC",
+      "CBJJE",
       "Overig"
     ],
     "first_seen_index": {
@@ -631,7 +640,14 @@
       "smoothcomp:37238": "2026-12-19",
       "smoothcomp:36723": "2026-12-19",
       "smoothcomp:34964": "2026-12-19",
-      "smoothcomp:36731": "2026-12-19"
+      "smoothcomp:36731": "2026-12-19",
+      "cbjje:471": "2026-12-20",
+      "cbjje:485": "2026-12-20",
+      "smoothcomp:12697": "2026-12-20",
+      "smoothcomp:37368": "2026-12-20",
+      "smoothcomp:37366": "2026-12-20",
+      "smoothcomp:37367": "2026-12-20",
+      "smoothcomp:37369": "2026-12-20"
     }
   },
   "tournaments": [
@@ -2081,7 +2097,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 0,
@@ -2690,6 +2706,81 @@
       }
     },
     {
+      "id": "cbjje:471",
+      "source": "cbjje",
+      "source_id": "471",
+      "organization": "CBJJE",
+      "event_type": "World Championship",
+      "organizer": "CBJJE",
+      "name": "Mundial Nogi 2027 CBJJE",
+      "url": "https://eventocbjje.com.br/cbjje/evento/471/informacoes/",
+      "registration_url": "https://eventocbjje.com.br/cbjje/evento/471/informacoes/",
+      "start_date": "2026-12-28",
+      "end_date": "2026-12-31",
+      "city": "São Paulo",
+      "country": "Brazilië",
+      "country_code": "BR",
+      "venue": "São Paulo (SP)",
+      "region": "Buiten Europa",
+      "nearest_airport": "GRU",
+      "style": "nogi",
+      "tags": [
+        "major"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "is_new": false,
+      "seeded": true,
+      "days_until_start": 8,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_configured",
+        "destination_airport": "GRU",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2026-12-27",
+        "return_date": "2027-01-01",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {
+          "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+GRU+on+2026-12-27+returning+2027-01-01",
+          "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+GRU+on+2026-12-27+returning+2027-01-01"
+        },
+        "provider": null,
+        "last_checked": null,
+        "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
       "id": "smoothcomp:35809",
       "source": "smoothcomp",
       "source_id": "35809",
@@ -2805,7 +2896,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 19,
@@ -4124,7 +4215,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 26,
@@ -5718,7 +5809,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 33,
@@ -7124,7 +7215,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 40,
@@ -7341,7 +7432,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 41,
@@ -8395,6 +8486,79 @@
       }
     },
     {
+      "id": "cbjje:485",
+      "source": "cbjje",
+      "source_id": "485",
+      "organization": "CBJJE",
+      "event_type": "Cup",
+      "organizer": "CBJJE",
+      "name": "TAÇA SÃO PAULO CBJJE",
+      "url": "https://eventocbjje.com.br/cbjje/evento/485/informacoes/",
+      "registration_url": "https://eventocbjje.com.br/cbjje/evento/485/informacoes/",
+      "start_date": "2027-01-30",
+      "end_date": "2027-01-31",
+      "city": "São Paulo",
+      "country": "Brazilië",
+      "country_code": "BR",
+      "venue": "São Paulo (SP)",
+      "region": "Buiten Europa",
+      "nearest_airport": "GRU",
+      "style": "gi",
+      "tags": [],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "is_new": false,
+      "seeded": true,
+      "days_until_start": 41,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_configured",
+        "destination_airport": "GRU",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-01-29",
+        "return_date": "2027-02-01",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {
+          "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+GRU+on+2027-01-29+returning+2027-02-01",
+          "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+GRU+on+2027-01-29+returning+2027-02-01"
+        },
+        "provider": null,
+        "last_checked": null,
+        "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
       "id": "smoothcomp:37183",
       "source": "smoothcomp",
       "source_id": "37183",
@@ -8588,7 +8752,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 42,
@@ -9679,7 +9843,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 48,
@@ -9754,7 +9918,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 48,
@@ -11116,7 +11280,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 49,
@@ -11701,7 +11865,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 54,
@@ -12357,6 +12521,78 @@
         "provider": null,
         "last_checked": null,
         "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
+      }
+    },
+    {
+      "id": "smoothcomp:12697",
+      "source": "smoothcomp",
+      "source_id": "12697",
+      "organization": "Overig",
+      "event_type": null,
+      "organizer": "Smoothcomp",
+      "name": "Grappling Subbattle Impact (Breda / NL)",
+      "url": "https://smoothcomp.com/en/event/12697",
+      "registration_url": "https://smoothcomp.com/en/event/12697",
+      "start_date": "2027-02-13",
+      "end_date": "2027-02-13",
+      "city": "Breda",
+      "country": "Nederland",
+      "country_code": "NL",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": null,
+      "style": "nogi",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 55,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_needed",
+        "destination_airport": null,
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-02-12",
+        "return_date": "2027-02-14",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {},
+        "provider": null,
+        "last_checked": null,
+        "note": "Bereikbaar met auto/trein"
       }
     },
     {
@@ -13463,7 +13699,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 62,
@@ -16153,7 +16389,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 69,
@@ -17343,7 +17579,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 76,
@@ -17415,7 +17651,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 76,
@@ -18268,7 +18504,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 77,
@@ -18340,7 +18576,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 77,
@@ -18939,7 +19175,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 83,
@@ -19635,6 +19871,78 @@
       }
     },
     {
+      "id": "smoothcomp:37368",
+      "source": "smoothcomp",
+      "source_id": "37368",
+      "organization": "Overig",
+      "event_type": null,
+      "organizer": "Smoothcomp",
+      "name": "KILKENNY JUNIORS GRAPPLING LEAGUE XI",
+      "url": "https://smoothcomp.com/en/event/37368",
+      "registration_url": "https://smoothcomp.com/en/event/37368",
+      "start_date": "2027-03-13",
+      "end_date": "2027-03-13",
+      "city": "Kilkenny",
+      "country": "Ierland",
+      "country_code": "IE",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": null,
+      "style": "both",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 83,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "no_airport",
+        "destination_airport": null,
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-03-12",
+        "return_date": "2027-03-14",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {},
+        "provider": null,
+        "last_checked": null,
+        "note": "Luchthaven onbekend – voeg de stad toe aan CITY_AIRPORTS in config.py"
+      }
+    },
+    {
       "id": "smoothcomp:34022",
       "source": "smoothcomp",
       "source_id": "34022",
@@ -19968,7 +20276,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 84,
@@ -20501,7 +20809,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 89,
@@ -21373,7 +21681,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 91,
@@ -21443,7 +21751,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 91,
@@ -21839,6 +22147,78 @@
       }
     },
     {
+      "id": "smoothcomp:37366",
+      "source": "smoothcomp",
+      "source_id": "37366",
+      "organization": "Overig",
+      "event_type": null,
+      "organizer": "Smoothcomp",
+      "name": "OPEN GI & NO-GI ST GENIS POUILLY SOBREVIVER",
+      "url": "https://smoothcomp.com/en/event/37366",
+      "registration_url": "https://smoothcomp.com/en/event/37366",
+      "start_date": "2027-03-21",
+      "end_date": "2027-03-21",
+      "city": "St genis Pouilly",
+      "country": "Frankrijk",
+      "country_code": "FR",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": null,
+      "style": "both",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 91,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "no_airport",
+        "destination_airport": null,
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-03-20",
+        "return_date": "2027-03-22",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {},
+        "provider": null,
+        "last_checked": null,
+        "note": "Luchthaven onbekend – voeg de stad toe aan CITY_AIRPORTS in config.py"
+      }
+    },
+    {
       "id": "smoothcomp:37014",
       "source": "smoothcomp",
       "source_id": "37014",
@@ -22026,7 +22406,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 97,
@@ -22414,6 +22794,81 @@
         "provider": null,
         "last_checked": null,
         "note": "Bereikbaar met auto/trein"
+      }
+    },
+    {
+      "id": "smoothcomp:37367",
+      "source": "smoothcomp",
+      "source_id": "37367",
+      "organization": "Overig",
+      "event_type": null,
+      "organizer": "Smoothcomp",
+      "name": "OPEN FRANCE GI & NO-GI CEJJS 2027",
+      "url": "https://smoothcomp.com/en/event/37367",
+      "registration_url": "https://smoothcomp.com/en/event/37367",
+      "start_date": "2027-03-27",
+      "end_date": "2027-03-28",
+      "city": "Marseille",
+      "country": "Frankrijk",
+      "country_code": "FR",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": "MRS",
+      "style": "both",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 97,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "not_configured",
+        "destination_airport": "MRS",
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-03-26",
+        "return_date": "2027-03-29",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {
+          "AMS": "https://www.google.com/travel/flights?q=Flights+from+AMS+to+MRS+on+2027-03-26+returning+2027-03-29",
+          "EIN": "https://www.google.com/travel/flights?q=Flights+from+EIN+to+MRS+on+2027-03-26+returning+2027-03-29"
+        },
+        "provider": null,
+        "last_checked": null,
+        "note": "Vluchtprijzen nog niet ingesteld (zie flight_checker.py)"
       }
     },
     {
@@ -22823,7 +23278,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 103,
@@ -22971,7 +23426,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 104,
@@ -25379,7 +25834,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 117,
@@ -26887,7 +27342,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 124,
@@ -27102,7 +27557,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 125,
@@ -28973,7 +29428,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 138,
@@ -29048,7 +29503,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 139,
@@ -29121,7 +29576,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 139,
@@ -30003,7 +30458,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 146,
@@ -30073,7 +30528,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 146,
@@ -30941,7 +31396,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 153,
@@ -31381,7 +31836,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 158,
@@ -31456,7 +31911,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 160,
@@ -31531,7 +31986,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 160,
@@ -31898,7 +32353,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 167,
@@ -31973,7 +32428,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 167,
@@ -32045,7 +32500,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 167,
@@ -32484,7 +32939,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 173,
@@ -32924,7 +33379,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 181,
@@ -33026,6 +33481,78 @@
         "provider": null,
         "last_checked": null,
         "note": "Bereikbaar met auto/trein"
+      }
+    },
+    {
+      "id": "smoothcomp:37369",
+      "source": "smoothcomp",
+      "source_id": "37369",
+      "organization": "Overig",
+      "event_type": null,
+      "organizer": "Smoothcomp",
+      "name": "KILKENNY JUNIORS GRAPPLING LEAGUE X",
+      "url": "https://smoothcomp.com/en/event/37369",
+      "registration_url": "https://smoothcomp.com/en/event/37369",
+      "start_date": "2027-06-19",
+      "end_date": "2027-06-19",
+      "city": "Kilkenny",
+      "country": "Ierland",
+      "country_code": "IE",
+      "venue": null,
+      "region": "Europa",
+      "nearest_airport": null,
+      "style": "both",
+      "tags": [
+        "europe"
+      ],
+      "registration": {
+        "early_bird": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "regular": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "late": {
+          "deadline": null,
+          "price": null,
+          "currency": null
+        },
+        "final_deadline": null,
+        "price_steps": [],
+        "status": "unknown"
+      },
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "is_new": true,
+      "seeded": false,
+      "days_until_start": 181,
+      "days_until_early_bird": null,
+      "days_until_final_deadline": null,
+      "flags": {
+        "early_bird_closing_soon": false,
+        "registration_closing_soon": false,
+        "early_bird_expired": false,
+        "registration_closed": false
+      },
+      "flight_lookup": {
+        "status": "no_airport",
+        "destination_airport": null,
+        "origin_airports": [
+          "AMS",
+          "EIN"
+        ],
+        "depart_date": "2027-06-18",
+        "return_date": "2027-06-20",
+        "quotes": [],
+        "cheapest": null,
+        "search_links": {},
+        "provider": null,
+        "last_checked": null,
+        "note": "Luchthaven onbekend – voeg de stad toe aan CITY_AIRPORTS in config.py"
       }
     },
     {
@@ -33143,7 +33670,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 187,
@@ -33949,7 +34476,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 201,
@@ -34022,7 +34549,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 201,
@@ -34170,7 +34697,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 208,
@@ -34609,7 +35136,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 230,
@@ -34826,7 +35353,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 237,
@@ -34971,7 +35498,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 245,
@@ -35116,7 +35643,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 251,
@@ -35405,7 +35932,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 257,
@@ -35703,7 +36230,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 265,
@@ -36436,7 +36963,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 273,
@@ -36726,7 +37253,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 278,
@@ -37168,7 +37695,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 286,
@@ -37382,7 +37909,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 287,
@@ -37604,7 +38131,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 292,
@@ -37677,7 +38204,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 293,
@@ -38050,7 +38577,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 299,
@@ -38195,7 +38722,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 300,
@@ -38929,7 +39456,7 @@
         "status": "unknown"
       },
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
       "is_new": false,
       "seeded": true,
       "days_until_start": 315,

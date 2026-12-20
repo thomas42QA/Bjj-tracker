@@ -32,6 +32,7 @@ from scrapers import SCRAPERS, base, organizations
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "tournaments.json"
+OVERRIDES_FILE = ROOT / "data" / "price_overrides.json"
 SCHEMA_VERSION = 1
 
 log = logging.getLogger("radar")
@@ -152,6 +153,8 @@ def merge(previous: dict, fresh: dict[str, list[dict]], statuses: dict[str, dict
                 if t["style"] == "unknown" and old.get("style"):
                     t["style"] = old["style"]
                 old_reg, new_reg = old.get("registration") or {}, t["registration"]
+                if old_reg.get("manual_override"):
+                    old_reg = {}  # handmatige prijzen komen elke run opnieuw uit price_overrides.json
                 for step in ("early_bird", "regular", "late"):
                     if not new_reg[step].get("deadline") and (old_reg.get(step) or {}).get("deadline"):
                         new_reg[step] = old_reg[step]
@@ -183,6 +186,45 @@ def merge(previous: dict, fresh: dict[str, list[dict]], statuses: dict[str, dict
         k: v for k, v in first_seen_index.items() if v >= memory_cutoff
     }
     return result
+
+
+def load_price_overrides(path: Path = OVERRIDES_FILE) -> dict[str, dict]:
+    """Handmatig ingevulde prijzen/deadlines (data/price_overrides.json), per toernooi-id."""
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        log.error("%s is geen geldige JSON (%s) – handmatige prijzen overgeslagen", path.name, exc)
+        return {}
+    return data.get("overrides", data) if isinstance(data, dict) else {}
+
+
+def apply_price_overrides(tournaments: list[dict], overrides: dict[str, dict]) -> int:
+    """Leg handmatige prijzen over de automatische data. Geeft het aantal toegepaste overrides."""
+    by_id = {t["id"]: t for t in tournaments}
+    applied = 0
+    for tid, ovr in overrides.items():
+        if tid.startswith("_") or not isinstance(ovr, dict):
+            continue
+        t = by_id.get(tid)
+        if not t:
+            log.info("Handmatige prijs voor %s: toernooi niet (meer) gevonden", tid)
+            continue
+        reg = t["registration"]
+        currency = ovr.get("currency")
+        for step in ("early_bird", "regular", "late"):
+            val = ovr.get(step)
+            if isinstance(val, dict) and (val.get("deadline") or val.get("price") is not None):
+                reg[step] = {"deadline": val.get("deadline"), "price": val.get("price"),
+                             "currency": val.get("currency") or currency or reg[step].get("currency")}
+        if ovr.get("final_deadline"):
+            reg["final_deadline"] = ovr["final_deadline"]
+        base.finalize_registration(reg)
+        reg["manual_override"] = True
+        reg["status"] = "unknown"  # opnieuw bepalen in compute_derived
+        applied += 1
+    return applied
 
 
 def compute_derived(t: dict, today: date) -> dict:
@@ -262,6 +304,9 @@ def main(argv: list[str] | None = None) -> int:
         for t in tournaments:
             if t["first_seen"] == today.isoformat():
                 t["seeded"] = True
+    applied = apply_price_overrides(tournaments, load_price_overrides())
+    if applied:
+        log.info("Handmatige prijzen toegepast op %s toernooien", applied)
     tournaments = [compute_derived(t, today) for t in tournaments]
     flight_checker.enrich_all(tournaments, today)
     output = build_output(previous, tournaments, statuses, today)

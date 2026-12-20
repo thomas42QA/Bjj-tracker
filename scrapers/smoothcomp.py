@@ -30,7 +30,7 @@ BASE_URL = "https://smoothcomp.com"
 LIST_URL = BASE_URL + "/en/events/upcoming"
 
 # Organisaties die we wereldwijd willen zien (de rest alleen in de gekozen landen).
-WORLDWIDE_ORGANIZATIONS = {organizations.ADCC, organizations.AJP, organizations.IBJJF}
+WORLDWIDE_ORGANIZATIONS = {organizations.ADCC, organizations.AJP, organizations.IBJJF, organizations.CBJJE}
 
 
 def _wanted_country(code: str | None) -> bool:

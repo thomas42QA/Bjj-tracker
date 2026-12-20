@@ -39,6 +39,7 @@ FIRST_SEEN_MEMORY_DAYS = 365
 ENABLED_SOURCES = {
     "ibjjf": True,
     "ajp": True,
+    "cbjje": True,
     "smoothcomp": True,
     "manual": True,  # data/manual_tournaments.json (handmatig toegevoegde toernooien)
 }

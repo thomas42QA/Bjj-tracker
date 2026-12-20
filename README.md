@@ -1,14 +1,15 @@
 # 🥋 BJJ Toernooiradar
 
 Persoonlijke radar voor BJJ- en grapplingtoernooien: **Smoothcomp (Nederland + Europa)** en
-**alle IBJJF-toernooien**. Wordt elke dag automatisch bijgewerkt via GitHub Actions en
+**alle IBJJF-, AJP-, ADCC- en CBJJE-toernooien**. Wordt elke dag automatisch bijgewerkt via GitHub Actions en
 gratis gehost op GitHub Pages.
 
 - 🆕 **NIEUW**-label voor toernooien die in de afgelopen 7 dagen voor het eerst zijn gezien
 - ⏰ **Early bird loopt bijna af** en 🚨 **Inschrijving sluit bijna**, met aantal dagen
-- Organisaties **IBJJF**, **AJP**, **ADCC** en **Overig** (lokale opens), elk met eigen badge
+- Organisaties **IBJJF**, **AJP**, **ADCC**, **CBJJE** en **Overig** (lokale opens), elk met eigen badge
 - Filters op organisatie, land, periode, Gi/No-Gi en status (+ alleen Europa, kids verbergen)
 - 🔗 Per toernooi knoppen **Bekijk pagina** en **Inschrijven** (IBJJF: directe inschrijflink)
+- ✍️ **Prijs invullen** op de site voor toernooien waarvan de prijs niet automatisch op te halen is
 - ✈️ Gereserveerde plek voor vluchtprijzen (nu: handmatige zoeklinks vanaf AMS/EIN)
 
 ---
@@ -21,15 +22,17 @@ bjj-tracker/
 ├── scrapers/
 │   ├── __init__.py                # register van alle bronnen (hier voeg je een nieuwe toe)
 │   ├── base.py                    # gedeelde helpers: HTTP, datums, prijzen, landen, Gi/No-Gi, deadlines
-│   ├── organizations.py           # IBJJF / AJP / ADCC / Overig herkennen + eventtypes
+│   ├── organizations.py           # IBJJF / AJP / ADCC / CBJJE / Overig herkennen + eventtypes
 │   ├── smoothcomp_platform.py     # gedeelde parser voor sites op Smoothcomp-software
 │   ├── ibjjf.py                   # IBJJF   – ibjjf.com (API + detailpagina's), wereldwijd
 │   ├── ajp.py                     # AJP     – ajptour.com, wereldwijd
+│   ├── cbjje.py                   # CBJJE   – cbjje.com.br (kalender), Brazilië
 │   ├── smoothcomp.py              # ADCC (wereldwijd) + Overig (Europa) – smoothcomp.com
 │   ├── manual.py                  # handmatige toernooien uit data/manual_tournaments.json
 │   └── _template.py               # sjabloon voor een nieuwe bron (bv. Grappling Industries)
 ├── data/
 │   ├── tournaments.json           # de output (wordt automatisch bijgewerkt)
+│   ├── price_overrides.json       # prijzen die je zelf invult (zie 'Prijzen zelf invullen')
 │   └── manual_tournaments.json    # zelf toernooien toevoegen
 ├── tests/test_core.py             # offline tests (draaien ook in de Action)
 ├── config.py                      # al je instellingen: landen, waarschuwingsdagen, thuisluchthavens
@@ -100,14 +103,15 @@ bjj-tracker/
 ## 3. Organisaties en bronnen (gecontroleerd op de echte sites, december 2026)
 
 Elk toernooi heeft twee velden die je niet moet verwarren:
-- `source`: **waar** de data vandaan komt (`ibjjf`, `ajp`, `smoothcomp`, `manual`);
-- `organization`: **wie** het toernooi organiseert (`IBJJF`, `AJP`, `ADCC`, `Overig`).
+- `source`: **waar** de data vandaan komt (`ibjjf`, `ajp`, `cbjje`, `smoothcomp`, `manual`);
+- `organization`: **wie** het toernooi organiseert (`IBJJF`, `AJP`, `ADCC`, `CBJJE`, `Overig`).
 
 | Organisatie | Bron | Bereik | Wat je krijgt |
 |---|---|---|---|
 | **IBJJF** | `scrapers/ibjjf.py`: officiële kalender-API `ibjjf.com/api/v1/events/calendar.json` + detailpagina per toernooi | Wereldwijd | Naam, datums, stad, land, zaal, Gi/No-Gi, type, label *Major*/*Kids*, **alle prijsstappen** (early bird → regulier → laat), Combo-prijs, **inschrijfdeadline** en **directe inschrijflink** |
 | **AJP** | `scrapers/ajp.py`: `ajptour.com/en/events/upcoming` (AJP draait op Smoothcomp-software; geparsed door `smoothcomp_platform.py`) | Wereldwijd | Naam, datums, stad, land, Gi/No-Gi (uit de titel), type (Grand Slam, International, National, Regional…), link naar de eventpagina (= inschrijven) |
 | **ADCC** | `scrapers/smoothcomp.py`: ADCC Opens en Nationals op `smoothcomp.com` (herkend via titel of `adcc*.smoothcomp.com`) | Wereldwijd | Zoals AJP |
+| **CBJJE** | `scrapers/cbjje.py`: kalender op `cbjje.com.br/?p=campeonatos` (+ internationale CBJJE-events op `bjjsport.smoothcomp.com`, via `smoothcomp.py`) | Brazilië + internationaal | Naam, datums, stad/staat, Gi/No-Gi, type (Mundial, Brasileiro, Taça…), link naar het CBJJE-inschrijfplatform |
 | **Overig** | `scrapers/smoothcomp.py`: BJJ Gi (groep 1), No-Gi (7), Grappling (3) op `smoothcomp.com` | Europa (`SMOOTHCOMP_COUNTRIES`) | Zoals AJP, plus de federatie (bv. BJJFNL) |
 | *alle* | `scrapers/manual.py`: `data/manual_tournaments.json` | Wat je invult | Alles wat je invult, ook early bird en prijzen |
 
@@ -118,6 +122,9 @@ Welke organisatie een event krijgt, staat op één plek: **`scrapers/organizatio
 - **Smoothcomp en AJP:** de detailpagina's van events (early bird, prijzen) zitten achter een
   Cloudflare-botcheck. Die omzeilen we niet. Deze toernooien hebben daarom geen early-birddatum.
   Op de site staat dan "Prijs op website".
+- **CBJJE:** de inschrijfpagina's (`eventocbjje.com.br`) zitten achter de Vercel Security Checkpoint.
+  Prijzen en deadlines komen daarom niet automatisch binnen. Naam, datum en plaats wel.
+- **Grappling Industries:** de site gaf bij controle een serverfout (520), daarom is er (nog) geen scraper.
 - **ADCC:** adcombat.com zit ook achter Cloudflare. ADCC Opens en Nationals komen via Smoothcomp
   binnen. Grote events zoals de **ADCC World Championship of Trials** die niet op Smoothcomp staan,
   zet je in `data/manual_tournaments.json` met `"organization": "ADCC"`.
@@ -169,6 +176,27 @@ python -m http.server 8000                             # site bekijken op http:/
 Alles staat in `config.py`: `NEW_DAYS`, `EARLY_BIRD_WARNING_DAYS`, `REGISTRATION_WARNING_DAYS`,
 landen (`SMOOTHCOMP_COUNTRIES = ["NL", "BE", "DE"]` voor alleen die landen), zoekwoorden,
 `HOME_AIRPORTS`, en `CITY_AIRPORTS` (stad → luchthaven).
+
+### Prijzen zelf invullen (Smoothcomp, AJP, ADCC, CBJJE)
+Waar de prijs niet automatisch op te halen is, open je het toernooi op de site en klik je op
+**Prijs invullen**. Vul per stap (early bird, regulier, laat) de laatste dag en het bedrag in, plus
+eventueel de sluitdatum en de valuta. Je ziet het meteen, inclusief "early bird loopt af"-waarschuwingen.
+
+Dit staat eerst **alleen in je browser**. Om het permanent te maken (alle apparaten, elke dagelijkse update):
+1. Klik bovenaan de lijst op **Kopieer voor GitHub**.
+2. Klik op **Open bestand op GitHub** (opent `data/price_overrides.json` in de editor van GitHub).
+3. Selecteer alles, plak, en klik **Commit changes**.
+
+De Action neemt het bij de volgende run over (of start hem handmatig onder *Actions*). Het formaat:
+```json
+{ "overrides": { "smoothcomp:12345": {
+    "currency": "EUR",
+    "early_bird": { "deadline": "2027-02-01", "price": 45 },
+    "regular":    { "deadline": "2027-02-20", "price": 55 },
+    "final_deadline": "2027-02-20" } } }
+```
+De sleutel is het `id` van het toernooi uit `data/tournaments.json`. Haal je een override weg, dan
+valt het toernooi terug op wat de scraper vindt.
 
 ### Een toernooi met de hand toevoegen
 Zet het in `data/manual_tournaments.json` (zie het voorbeeld; haal `"example": true` weg).
