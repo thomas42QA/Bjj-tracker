@@ -7,12 +7,13 @@ on:
     - cron: "17 5 * * *"
   workflow_dispatch:        # handmatig starten via tab "Actions" -> "Run workflow"
   push:
-    branches: [main]        # website meteen opnieuw publiceren na een wijziging
+    branches: [main]        # na een codewijziging meteen verse data ophalen
+
+# De website zelf publiceert GitHub Pages ("Deploy from a branch": main, map /).
+# Elke commit op main, ook de datacommit hieronder, zet de site automatisch live.
 
 permissions:
   contents: write           # om data/tournaments.json te committen
-  pages: write              # om GitHub Pages te publiceren
-  id-token: write
 
 concurrency:
   group: toernooiradar
@@ -23,9 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -57,21 +58,3 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Pages configureren
-        uses: actions/configure-pages@v5
-
-      - name: Website-bestanden klaarzetten
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-  deploy:
-    needs: update
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publiceren op GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

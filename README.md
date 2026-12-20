@@ -63,8 +63,8 @@ bjj-tracker/
 ```jsonc
 {
   "id": "ibjjf:european-championship-2027",
-  "source": "ibjjf",                   // waar de data vandaan komt: ibjjf | ajp | smoothcomp | manual
-  "organization": "IBJJF",             // wie organiseert: IBJJF | AJP | ADCC | Overig
+  "source": "ibjjf",                   // waar de data vandaan komt: ibjjf | ajp | cbjje | smoothcomp | manual
+  "organization": "IBJJF",             // wie organiseert: IBJJF | AJP | ADCC | CBJJE | Overig
   "event_type": "Continental",         // bv. International Open, Grand Slam, Open, Nationals
   "organizer": "IBJJF",                // federatie/club, bv. "BJJFNL" of "AJP Tour"
   "name": "European IBJJF Jiu-Jitsu Championship 2027",
@@ -149,15 +149,15 @@ blijft intussen gewoon staan.
 3. **Actions schrijfrechten geven**: repo → **Settings → Actions → General** → onderaan
    *Workflow permissions* → **Read and write permissions** → Save.
 4. **GitHub Pages aanzetten**: **Settings → Pages** → *Build and deployment* → Source:
-   **GitHub Actions**.
+   **Deploy from a branch** → Branch **main**, map **/ (root)** → Save.
 5. **Eerste run starten**: tab **Actions** → *Update toernooien* → **Run workflow**. Na een paar
    minuten staat de site op `https://<jouw-gebruikersnaam>.github.io/bjj-tracker/`.
 6. **Controleren**: open de run → stap *Toernooien ophalen* en kijk of je regels ziet als
    `IBJJF: 140 events op kalender` en `smoothcomp: 35 toernooien`. Bovenin de website zie je ook
    per bron de status.
 
-Daarna draait alles elke dag om 05:17 UTC vanzelf. Elke push naar `main` publiceert de site ook
-opnieuw.
+Daarna draait alles elke dag om 05:17 UTC vanzelf. GitHub Pages zet elke commit op `main`
+automatisch live (ook de dagelijkse datacommit); dat zie je in de tab Actions als *pages-build-deployment*.
 
 ## 5. Lokaal draaien (optioneel)
 
@@ -248,7 +248,7 @@ tonen "Geen vlucht nodig" (`NO_FLIGHT_COUNTRIES`).
 | Probleem | Oplossing |
 |---|---|
 | Action faalt bij *Wijzigingen committen* (403) | Stap 3: *Read and write permissions* aanzetten. |
-| Action faalt bij *Publiceren op GitHub Pages* | Stap 4: Pages-source op **GitHub Actions** zetten. |
+| Site wordt niet bijgewerkt | Stap 4: Pages-source op **Deploy from a branch** (main, /) zetten en kijk bij *pages-build-deployment* in Actions. |
 | Website toont "Nog geen data" | De eerste run is nog niet klaar of mislukt: kijk in de tab Actions. |
 | Een bron staat op `error` | Open de log van de run; zie sectie 3 hierboven. Oude data blijft staan. |
 | Verkeerde datum, deadline of land | Check de detailpagina; vul `CITY_AIRPORTS`/landaliassen in `config.py` aan of verfijn de regex in `base.py`. |
